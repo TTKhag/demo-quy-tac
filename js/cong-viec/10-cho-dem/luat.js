@@ -5,7 +5,7 @@ export default {
   viec: 'Mỗi khách: bán hay không, nhận tiền hay nhận đồ, rồi sửa lại sạp trước khi khách quay đi.',
   ghiChu: [
     'Khách mua thì phải đưa đủ những thứ họ xin. Muốn tặng thêm thì tặng một món.',
-    'Với mỗi khách, bạn được sửa sạp một lần: bày thêm một hoặc hai món cùng loại lấy từ thúng, hoặc cất bớt một món vào thúng.',
+    'Với mỗi khách, bạn được sửa sạp một lần: bày thêm một hoặc hai món cùng loại lấy từ thúng, hoặc cất bớt một món vào thúng. Hàng vừa bày thêm đưa ngay cho khách được.',
     'Hàng trong thúng và trong hộp không nằm trên sạp.',
     'Đồ khách đổi mà bày lên sạp thì cũng là một món trên sạp.',
     'Mọi điều xét lúc khách quay đi.',

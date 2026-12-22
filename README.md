@@ -1,0 +1,106 @@
+# Quy tắc làm việc đêm
+
+Game suy luận kinh dị chạy trên trình duyệt. Người chơi là một anh chàng nhận việc ban đêm qua điện thoại. Mỗi việc có một tờ quy tắc, mỗi việc mười đêm. Phạm một điều là chết, chết đêm nào thì làm lại đêm đó.
+
+- 12 công việc, 120 đêm, khách và tình huống sinh ngẫu nhiên nên chơi lại không trùng.
+- Mỗi lượt đều được máy giải trước khi đưa ra, luôn có ít nhất một cách đúng.
+- Viết bằng HTML, CSS, JavaScript thuần. Không cần build, đẩy lên là chạy.
+
+Địa chỉ sau khi bật GitHub Pages: https://ttkhag.github.io/demo-quy-tac/
+
+## Chơi thử cho nhanh
+
+Mở `https://ttkhag.github.io/demo-quy-tac/#/thu`, hoặc vào **Cài đặt** rồi bật **Chế độ thử**. Khi đó:
+
+- Mọi công việc và mọi đêm đều mở.
+- Cuối mỗi lượt có khung **Chế độ thử**: các điều đang dính, ai là kẻ lạ và vì sao, một cách đúng, nút điền đáp án, nút cho qua đêm, nút chết thử để xem cảnh.
+- Trang chủ có thêm mục **Xem hết luật**: đọc trọn tờ quy tắc của từng việc, danh sách câu hỏi, và vào thẳng một đêm theo **mã đêm**.
+
+Gặp lượt nào thấy sai hoặc vô lý, bấm **Chép để báo lỗi** trong khung đó. Đoạn mã chép ra đủ để dựng lại đúng lượt ấy.
+
+## Mười hai công việc
+
+| | Công việc | Kẻ lạ gọi là | Lối chơi |
+|---|---|---|---|
+| 1 | Phụ xe buýt đêm | khách quá giang | Đếm và giữ chỗ |
+| 2 | Lễ tân khách sạn | khách không hẹn | Xếp phòng |
+| 3 | Trực tổng đài khẩn cấp | cuộc gọi lạnh | Hỏi đáp và chia xe |
+| 4 | Người ngủ thử nhà | người nhà cũ | Đèn, đường đi và chỗ đứng |
+| 5 | Khách dự tiệc thuê | khách không mời | Giữ lời nói dối cho nhất quán |
+| 6 | Người vận hành thang máy | người lạc tầng | Sắp thứ tự |
+| 7 | Bảo vệ bảo tàng sáp | tượng thức | Xếp đặt lại phòng |
+| 8 | Giám thị kỳ thi đêm | thí sinh lạ | Ai nói thật, ai nói dối |
+| 9 | Thợ chụp ảnh gia đình | người dư | Xếp hàng cho vừa mọi điều |
+| 10 | Bán hàng chợ 3 giờ | khách chợ dưới | Đếm hàng trên sạp |
+| 11 | Giao hàng đêm | người nhận lạ | Tìm đường |
+| 12 | Phục hồi tờ quy tắc cháy | dòng cháy | Suy ngược ra luật |
+
+Xong đủ mười đêm của một việc thì việc kế tiếp mới nhắn tới.
+
+## Muốn sửa thì sửa ở đâu
+
+Mở file ngay trên GitHub, bấm biểu tượng cây bút, sửa, rồi **Commit changes**. Khoảng một phút sau trang tự cập nhật. Trình duyệt có thể giữ bản cũ tới mười phút, bấm Ctrl + F5 nếu chưa thấy đổi.
+
+| Muốn đổi | File |
+|---|---|
+| Chữ trong tờ quy tắc, lời thoại, câu hỏi, cách làm việc, cảnh chết của một việc | `js/cong-viec/<số>-<tên>/luat.js` |
+| Đêm mà một điều bắt đầu có hiệu lực | số `tu` của điều đó trong `luat.js` |
+| Nhân vật: tên, tuổi, tiểu sử, nét riêng, mặt mũi | `js/du-lieu/nhan-vat.js` |
+| Điều chung cuối tờ giấy, câu chuyển lượt, phụ kiện và giá | `js/du-lieu/loi-chung.js` |
+| Số lượt mỗi đêm, độ khó, tỉ lệ kẻ lạ | các hằng số ở đầu `js/cong-viec/<số>-<tên>/may.js` |
+| Tiền công mỗi đêm | hàm `quaDem` trong `js/man-hinh/ca.js` |
+| Màu và kiểu chữ | `assets/css/` |
+
+Lưu ý: đổi **ý nghĩa** của một điều (không chỉ đổi cách viết) thì phải sửa cả phần tính đúng sai, là hàm `xet` trong `may.js` cùng thư mục.
+
+Sửa xong nên chạy hai lệnh kiểm tra (cần Node 18 trở lên):
+
+```
+node cong-cu/kiem-chu.mjs            # chữ thiếu, số điều sai thứ tự, chỗ trống chưa điền
+node cong-cu/mo-phong.mjs all 20     # máy tự chơi 20 lần mỗi đêm, báo nếu có đêm bị kẹt
+node cong-cu/mo-phong.mjs bao-tang 50 7   # chỉ một việc, một đêm
+```
+
+## Cấu trúc thư mục
+
+```
+index.html
+assets/css, assets/font
+js/main.js                 khởi động, đổi màn hình theo địa chỉ #/...
+js/loi/                    phần lõi: máy sinh đêm, số ngẫu nhiên theo mã, giờ giấc, lưu, âm thanh
+js/du-lieu/                nhân vật, chữ dùng chung, danh sách công việc
+js/cong-viec/01-xe-buyt/   mỗi việc một thư mục
+    luat.js                chữ: điều luật, lời thoại, câu hỏi, cảnh chết
+    may.js                 máy tính: sinh lượt, xét đúng sai, tìm lời giải
+    giao-dien.js           màn hình chơi
+js/man-hinh/               trang chủ, ca làm, tờ quy tắc, cửa hàng, cài đặt
+js/ve/                     mặt nhân vật, tượng, 12 cảnh chết (vẽ bằng SVG, không dùng ảnh)
+cong-cu/                   hai lệnh kiểm tra ở trên
+```
+
+## Chạy trên máy
+
+Cần một máy chủ nhỏ, không mở thẳng `index.html` được vì trình duyệt chặn module:
+
+```
+python3 -m http.server 8000
+```
+
+rồi mở http://localhost:8000.
+
+## Bật GitHub Pages
+
+1. Vào **Settings** của kho mã, chọn **Pages**.
+2. Mục **Source** chọn **Deploy from a branch**.
+3. Nhánh **main**, thư mục **/ (root)**, bấm **Save**.
+4. Đợi khoảng một phút rồi mở địa chỉ ở trên.
+
+## Dữ liệu người chơi
+
+Tiến trình, xu, ghi chú và ca đang dở lưu trong trình duyệt của từng người (localStorage), không gửi đi đâu. Xóa dữ liệu trình duyệt là mất. Trong **Cài đặt** có nút xóa hết để chơi lại từ đầu.
+
+Nút "Xem quảng cáo" hiện chỉ là chỗ giữ chỗ, chưa gắn quảng cáo thật.
+
+## Phông chữ
+
+Be Vietnam Pro, Patrick Hand, Saira Extra Condensed, giấy phép SIL Open Font License, kèm trong `assets/font`.

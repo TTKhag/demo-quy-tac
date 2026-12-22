@@ -203,6 +203,7 @@ const may = {
     for (const k of LOAI) d.sap[k] -= (hd.ban ? l.mua[k] || 0 : 0) + (hd.tang === k ? 1 : 0);
     if (hd.chinh) { d.sap[hd.chinh.k] += hd.chinh.n; d.thung[hd.chinh.k] -= hd.chinh.n; }
     if (hd.ban && hd.nhan === 'do') (hd.de === 'sap' ? d.do : d.hop).push(l.do);
+    if (l.moiGay) d.so.push(`${gioChu(l.gio)} · Gà gáy.`);
     d.chay = hd.chay;
     d.gay = l.gay;
     d.dung = [...d.dung, p.nv].slice(-16);

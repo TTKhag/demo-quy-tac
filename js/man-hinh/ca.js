@@ -122,16 +122,19 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     cv.apDung(d, l, hd);
     luuDo();
     phat('chot');
-    await chuyenCanh(gd.chuyen ? gd.chuyen(c, l, hd) || ngau(suyt ? lc.suyt : lc.chuyen) : ngau(suyt ? lc.suyt : lc.chuyen), suyt);
-    if (!P.xong) luotMoi();
+    await chuyenCanh(gd.chuyen ? gd.chuyen(c, l, hd) || ngau(suyt ? lc.suyt : lc.chuyen) : ngau(suyt ? lc.suyt : lc.chuyen), suyt, () => { if (!P.xong) luotMoi(); });
   }
 
-  async function chuyenCanh(chu, lau) {
+  // Black card between turns. giua() runs while the screen is covered: dealing a turn can take a moment.
+  async function chuyenCanh(chu, lau, giua) {
     const e = h('div', { class: 'chuyen-canh' }, h('p', null, chu));
     document.body.append(e);
     await doi(20);
     e.classList.add('hien');
-    await doi(luu.caiDat.thu ? 450 : lau ? 1900 : 1150);
+    await doi(320);
+    const t0 = performance.now();
+    if (giua) giua();
+    await doi(Math.max(60, (luu.caiDat.thu ? 160 : lau ? 1600 : 850) - (performance.now() - t0)));
     e.classList.remove('hien');
     setTimeout(() => e.remove(), 420);
   }
@@ -195,19 +198,22 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
   function veGiay() {
     const e = goc.querySelector('.khung-giay');
     if (e) { const y = e.querySelector('.giay-cuon').scrollTop; thay(e, noiDungGiay()); e.querySelector('.giay-cuon').scrollTop = y; }
-    if (tam) thay(tam.querySelector('.tam-giay'), noiDungGiay(), nutDong());
+    if (tam) { thay(tam.querySelector('.tam-giay'), noiDungGiay(), nutDong()); tam.querySelector('.the-giay .chon').focus({ preventScroll: true }); }
   }
   const nutDong = () => h('button', { class: 'dong-giay', type: 'button', onclick: dongGiay }, 'Cất tờ giấy');
   function moGiay() {
     if (tam) return;
     phat('giay');
     P.tab = 'luat';
-    tam = h('div', { class: 'phu-giay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tờ quy tắc', onclick: (e) => { if (e.target === tam) dongGiay(); }, onkeydown: (e) => { if (e.key === 'Escape') dongGiay(); } }, h('div', { class: 'tam-giay' }, noiDungGiay(), nutDong()));
+    tam = h('div', { class: 'phu-giay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tờ quy tắc', onclick: (e) => { if (e.target === tam) dongGiay(); } }, h('div', { class: 'tam-giay' }, noiDungGiay(), nutDong()));
     document.body.append(tam);
-    requestAnimationFrame(() => { tam.classList.add('hien'); tam.querySelector('.dong-giay').focus({ preventScroll: true }); });
+    document.addEventListener('keydown', phimGiay);
+    requestAnimationFrame(() => { if (!tam) return; tam.classList.add('hien'); tam.querySelector('.dong-giay').focus({ preventScroll: true }); });
   }
+  const phimGiay = (e) => { if (e.key === 'Escape') dongGiay(); };
   function dongGiay() {
     if (!tam) return;
+    document.removeEventListener('keydown', phimGiay);
     phat('giay');
     const t = tam; tam = null;
     t.classList.remove('hien');

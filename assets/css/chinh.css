@@ -15,6 +15,7 @@ body {
   --ui: "Be Vietnam Pro", system-ui, sans-serif;
   --tay: "Patrick Hand", "Be Vietnam Pro", cursive;
   --so: "Saira Extra Condensed", "Be Vietnam Pro", sans-serif;
+  color-scheme: dark;
   margin: 0; min-height: 100vh; min-height: 100dvh;
   background: var(--nen); color: var(--chu);
   font: 400 16px/1.5 var(--ui);
@@ -228,6 +229,7 @@ a { color: inherit; }
 .chuyen-canh { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 30px; background: #070508; opacity: 0; transition: opacity .3s; text-align: center; font-size: 19px; line-height: 1.55; }
 .chuyen-canh p { max-width: 26ch; }
 .chuyen-canh.hien { opacity: 1; }
+.chuyen-canh:not(.hien) { pointer-events: none; }
 .quang-cao { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #cfd3da; color: #22252c; text-align: center; padding: 24px; }
 .quang-cao p + p { margin-top: 8px; font-size: 15px; }
 

@@ -5,7 +5,7 @@ export default {
   viec: 'Nhìn bản đồ, tính đường từ đầu, giao cho đúng người bằng đúng cách.',
   ghiChu: [
     'Đi hết một con hẻm mất 10 phút. Ghé một nhà mất 4 phút.',
-    'Bản đồ ghi sẵn hẻm nào có đèn, hẻm nào tối, hẻm nào có chó và chó có sủa không.',
+    'Bản đồ ghi sẵn hẻm nào có đèn, hẻm nào tối, hẻm nào có chó và chó có sủa không. Mọi điều về hẻm xét lúc bạn bước vào.',
     'Đi ngang một nhà mà chưa giao thì được, lát quay lại cũng được, miễn là còn đường.',
     'Bốn số cuối của mã đơn in trên nhãn. Người nhận có thể đọc bằng số hoặc bằng chữ.',
     'Đi sai đường từ sớm thì có thể tới lúc không còn con hẻm nào đi được.',
