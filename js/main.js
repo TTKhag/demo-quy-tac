@@ -1,7 +1,8 @@
 // Boot and hash router. Hash routes survive a refresh on GitHub Pages.
-import { luu, demMo, viecMo, ghi } from './loi/luu.js';
+import { luu, demMo, viecMo, ghi, dauBan } from './loi/luu.js';
 import { bao, thay, h } from './loi/dom.js';
 import { CONG_VIEC } from './du-lieu/cong-viec.js';
+import { NHAN_VAT } from './du-lieu/nhan-vat.js';
 import { taiGiaoDien } from './cong-viec/giao-dien.js';
 import { manMoDau } from './man-hinh/mo-dau.js';
 import { manNha } from './man-hinh/nha.js';
@@ -32,7 +33,7 @@ async function dieuHuong() {
     const gd = await taiGiaoDien(a);
     if (nay !== luot) return;
     const s = luu.dangDo;
-    const tiep = m === 'tiep' && s && s.cv === a && s.dem === dem ? s : null;
+    const tiep = m === 'tiep' && s && s.cv === a && s.dem === dem && s.v === dauBan(CONG_VIEC[i], NHAN_VAT) ? s : null;
     thao = manCa(goc, { cv: CONG_VIEC[i], dem, hat: /^\d+$/.test(m) ? +m : null, gd, lamTiep: tiep, di });
     return;
   }

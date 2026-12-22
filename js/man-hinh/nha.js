@@ -1,8 +1,9 @@
 // Home: a dark room and a phone full of odd job offers.
 import { h, thay } from '../loi/dom.js';
-import { luu, sao, soDemQua, viecMo, demMo, xongViec, PHIEN_BAN } from '../loi/luu.js';
+import { luu, sao, soDemQua, viecMo, demMo, xongViec, dauBan } from '../loi/luu.js';
 import { phat, tatNen } from '../loi/am-thanh.js';
 import { CONG_VIEC } from '../du-lieu/cong-viec.js';
+import { NHAN_VAT } from '../du-lieu/nhan-vat.js';
 
 const PHONG = `<svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="390" height="230" fill="#12131c"/><path d="M0,186H390V230H0Z" fill="#0b0b11"/>
 <g><rect x="212" y="26" width="132" height="112" fill="#1c2740" stroke="#2a2b38" stroke-width="7"/><g fill="#31456d"><rect x="222" y="84" width="22" height="50"/><rect x="247" y="66" width="18" height="68"/><rect x="284" y="78" width="26" height="56"/><rect x="314" y="58" width="20" height="76"/></g><g fill="#f0cf86"><rect x="226" y="92" width="4" height="5"/><rect x="236" y="104" width="4" height="5"/><rect x="252" y="76" width="4" height="5"/><rect x="289" y="96" width="4" height="5"/><rect x="300" y="86" width="4" height="5"/><rect x="319" y="70" width="4" height="5"/><rect x="326" y="98" width="4" height="5"/></g><circle cx="272" cy="48" r="9" fill="#cdd8ec"/><path d="M278,26V138M212,82H344" stroke="#2a2b38" stroke-width="5"/></g>
@@ -43,8 +44,8 @@ export function manNha(goc, { di }) {
   }
   function ve() {
     const y = scrollY;
-    const s = luu.dangDo && luu.dangDo.v === PHIEN_BAN && luu.dangDo.hds.length ? luu.dangDo : null;
-    const cvDo = s && CONG_VIEC.find((x) => x.id === s.cv);
+    const s = luu.dangDo;
+    const cvDo = s && s.hds.length ? CONG_VIEC.find((x) => x.id === s.cv && s.v === dauBan(x, NHAN_VAT)) : null;
     thay(goc, h('main', { class: 'nha' },
       h('div', { class: 'can-phong', html: PHONG }),
       h('div', { class: 'dien-thoai-nha' },

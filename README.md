@@ -51,7 +51,11 @@ Mở file ngay trên GitHub, bấm biểu tượng cây bút, sửa, rồi **Com
 | Tiền công mỗi đêm | hàm `quaDem` trong `js/man-hinh/ca.js` |
 | Màu và kiểu chữ | `assets/css/` |
 
-Lưu ý: đổi **ý nghĩa** của một điều (không chỉ đổi cách viết) thì phải sửa cả phần tính đúng sai, là hàm `xet` trong `may.js` cùng thư mục.
+Lưu ý:
+
+- Đổi **ý nghĩa** của một điều (không chỉ đổi cách viết) thì phải sửa cả phần tính đúng sai, là hàm `xet` trong `may.js` cùng thư mục.
+- Sửa chữ hay số của một việc thì ca đang dở của việc đó tự bỏ, người chơi vào lại từ đầu đêm. Các đêm đã qua vẫn còn.
+- Sửa cách sinh lượt trong `may.js` thì tăng `PHIEN_BAN` ở `js/loi/luu.js` lên một, để ca đang dở cũ không bị dựng lại sai.
 
 Sửa xong nên chạy hai lệnh kiểm tra (cần Node 18 trở lên):
 

@@ -10,7 +10,8 @@
 //   hetCa(d)                             true when the night is over
 //   moTa(d, l, hd)                       plain words for one action
 // Optional: phanTich(d, l), tot(d, l, hd) (false when the action leads to a dead end),
-//           chuanBi(d, l), soThu, mucSau(dem)
+//           chuanBi(d, l), soThu, mucSau(dem), heSo(d, l, pt) (weight of a proposal),
+//           soUng (how many good proposals to compare before choosing one)
 import { taoRng } from './ngau-nhien.js';
 
 // How many rules should be tangled in one turn, by night.
@@ -48,6 +49,7 @@ export function sinhLuot(cv, d) {
   const [min, max] = (cv.mucSau || ((n) => MUC[n - 1]))(d.dem);
   const moi = luatMoi(cv, d.dem);
   const soThu = cv.soThu || 50;
+  const soUng = cv.soUng || 6;
   // Every other turn aims at a rule that has not been used much tonight, so simple but nasty
   // rules (the ones that overrule a long deduction) also get their turn.
   const it = [...d.luat].map((r) => [r, (d.demDinh[r] || 0) + (moi.includes(r) ? -1 : 0) + d.rng() * 0.9]).sort((x, y) => x[1] - y[1]);
@@ -56,7 +58,7 @@ export function sinhLuot(cv, d) {
   let tam = null;      // best fallback
   let bi = null;       // last turn without any safe action
   for (let i = 0; i < soThu * 4; i++) {
-    if (ung.length >= 6 || (i >= soThu && (ung.length || tam))) break;
+    if (ung.length >= soUng || (i >= soThu && (ung.length || tam))) break;
     d.dangNoi = [];
     const l = cv.deXuat(d, i);
     if (!l) continue;

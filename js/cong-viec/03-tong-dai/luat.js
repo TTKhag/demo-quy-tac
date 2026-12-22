@@ -4,7 +4,7 @@ export default {
   tin: 'Tổng đài khẩn cấp cần người trực ca khuya. Có ba xe. Tai nghe còn ấm, cứ đeo vào.',
   viec: 'Nghe máy, hỏi cho đúng, rồi quyết định cử xe nào hoặc không cử.',
   ghiChu: [
-    'Trạm có ba xe. Xe đi rồi sẽ về sau ba cuộc gọi nữa.',
+    'Trạm có ba xe. Xe đi rồi sẽ về sau ba lượt gọi nữa. Hai đường dây cùng reo vẫn là một lượt, và hai xe coi như rời trạm cùng lúc.',
     'Trạm nằm ở Bờ Đông. Muốn qua Bờ Tây phải đi cầu. Bản đồ các đường dán trên tường.',
     'Tờ lịch trên tường chỉ ghi thứ của lúc bắt đầu ca. Không ai xé lịch giữa đêm.',
     'Trẻ con là người dưới 12 tuổi.',

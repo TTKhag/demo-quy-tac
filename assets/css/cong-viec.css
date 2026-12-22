@@ -130,7 +130,16 @@ button.phong:not(:disabled):hover { border-color: #d8a552; }
 .nhin-quanh dt { color: var(--sang); }
 
 /* 5. wedding */
-.ban-tiec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; background: radial-gradient(ellipse at center, #5a2338, #2c121d 78%); }
+.ban-tiec { display: grid; gap: 8px; padding: 12px; background: radial-gradient(ellipse at center, #5a2338, #2c121d 78%); }
+.day-ghe { display: flex; justify-content: center; gap: 8px; }
+.day-ghe .cho-ngoi { flex: 0 1 calc((100% - 16px) / 3); max-width: 122px; }
+.day-ghe .o-nguoi { width: 100%; }
+.mat-ban { display: grid; place-items: center; min-height: 44px; background: #efe3da; color: #4b1f30; box-shadow: inset 0 -5px 0 #cfb9ac; }
+.dia-an { padding: 3px 18px 5px; border-radius: 50%; background: #fffaf4; box-shadow: 0 0 0 3px #d9c4b6; font-weight: 600; }
+.dia-khong { width: 52px; height: 18px; border-radius: 50%; background: #fffaf4; box-shadow: 0 0 0 3px #d9c4b6; }
+.nghe-duoc { color: #e0b9c6; font-size: 14px; text-align: center; }
+.ca-hai .ai-hoi { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--vien); }
+.hai-day { display: grid; gap: 10px; }
 .cho-ngoi { position: relative; }
 .cho-ngoi .o-nguoi { background: #1d0e15; }
 .cho-ngoi.dang-hoi .o-nguoi { background: #4b1f30; }
@@ -305,7 +314,6 @@ button.phong:not(:disabled):hover { border-color: #d8a552; }
   .mep-giay { display: none; }
   .chan-ca { right: calc(max((100vw - 1240px) / 2, 0px) + 474px); left: max((100vw - 1240px) / 2, 0px); }
   .nguoi-tren { grid-template-columns: 160px 1fr; }
-  .ban-tiec { grid-template-columns: repeat(6, 1fr); }
   .cac-tuong { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 380px) {

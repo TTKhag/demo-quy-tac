@@ -3,11 +3,11 @@ import { h, thay, bao, doi } from '../loi/dom.js';
 import { batDauCa, sinhLuot, giai, luatMoi } from '../loi/ca-dem.js';
 import { gioChu } from '../loi/thoi-gian.js';
 import { hatMoi } from '../loi/ngau-nhien.js';
-import { luu, ghi, sao, soDemQua, PHIEN_BAN } from '../loi/luu.js';
+import { luu, ghi, sao, soDemQua, dauBan } from '../loi/luu.js';
 import { phat, moNen, tatNen } from '../loi/am-thanh.js';
 import { CHUYEN, SANG } from '../du-lieu/loi-chung.js';
 import { CONG_VIEC } from '../du-lieu/cong-viec.js';
-import { NV } from '../du-lieu/nhan-vat.js';
+import { NV, NHAN_VAT } from '../du-lieu/nhan-vat.js';
 import { toGiay, soTay } from './giay.js';
 import { dienCanhChet } from '../ve/canh-chet.js';
 
@@ -30,7 +30,7 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     hoi(p, id) {
       if (P.ban) return;
       const da = c.daHoi(p.id).filter((x) => !x.soi).map((x) => x.id);
-      const v = cv.xetHoi ? cv.xetHoi(P.d, P.l, id, da) : [];
+      const v = cv.xetHoi ? cv.xetHoi(P.d, P.l, id, da, p) : [];
       (P.hoi[p.id] = P.hoi[p.id] || []).push({ id });
       if (v.length) { phamLuat(v); return; }
       phat('noi');
@@ -82,7 +82,7 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     } catch { luu.dangDo = null; ghi(); truocCa(); }
   }
   function luuDo() {
-    luu.dangDo = { v: PHIEN_BAN, cv: cv.id, dem, hat: P.hat, ten: P.d.ten, hds: P.hds, hoi: P.hoi, dau: P.dau, hoiSinh: P.hoiSinh, phuKien: P.phuKien, kinh: P.kinh };
+    luu.dangDo = { v: dauBan(cv, NHAN_VAT), cv: cv.id, dem, hat: P.hat, ten: P.d.ten, hds: P.hds, hoi: P.hoi, dau: P.dau, hoiSinh: P.hoiSinh, phuKien: P.phuKien, kinh: P.kinh };
     ghi();
   }
 
