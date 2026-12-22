@@ -1,0 +1,47 @@
+/* Death scenes. data-buoc counts 0 to 4; tuN shows from step N, denN hides from step N. */
+.canh-chet { position: fixed; inset: 0; z-index: 70; background: #000; opacity: 0; transition: opacity .5s; }
+.canh-chet.hien { opacity: 1; }
+.canh-chet.tat { opacity: 0; transition-duration: .4s; }
+.san-chet { position: absolute; inset: 0; margin: auto; max-width: 560px; }
+.san-chet svg { display: block; width: 100%; height: 100%; }
+.san-chet .mi-mat { display: none; }
+.loi-chet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; min-height: 150px; padding: 60px 26px calc(34px + env(safe-area-inset-bottom)); font-size: 20px; line-height: 1.5; color: #f3ecdf; background: linear-gradient(transparent, rgba(0, 0, 0, .86) 42%); }
+.bo-qua { position: absolute; right: 16px; top: calc(10px + env(safe-area-inset-top)); color: #cfc6b8; z-index: 2; }
+.tu1, .tu2, .tu3, .tu4 { opacity: 0; transition: opacity .55s, transform 2.4s cubic-bezier(.2, .7, .2, 1); }
+.den1, .den2, .den3, .den4 { transition: opacity .45s; }
+[data-buoc="1"] .tu1, [data-buoc="2"] .tu1, [data-buoc="3"] .tu1, [data-buoc="4"] .tu1, [data-buoc="2"] .tu2, [data-buoc="3"] .tu2, [data-buoc="4"] .tu2, [data-buoc="3"] .tu3, [data-buoc="4"] .tu3, [data-buoc="4"] .tu4 { opacity: 1; }
+[data-buoc="2"] .den2, [data-buoc="3"] .den2, [data-buoc="4"] .den2, [data-buoc="3"] .den3, [data-buoc="4"] .den3 { opacity: 0; }
+[data-buoc] .tu2.man-mo { opacity: 0; } [data-buoc="2"] .man-mo.tu2, [data-buoc="3"] .man-mo.tu2 { opacity: .5; } [data-buoc="4"] .man-mo.tu2 { opacity: .15; }
+.san-chet g { transform-box: view-box; }
+.tu4.man { transition: opacity .3s .1s; }
+.tu4.man.cham { transition: opacity 1.4s 1s; }
+.tu4.man.rat-cham { transition: opacity 1.6s 1.3s; }
+.an-xuong { transform: translateY(-420px); } [data-buoc="4"] .an-xuong { transform: none; }
+.truot-len { transform: translateY(210px); } [data-buoc="2"] .tu2.truot-len, [data-buoc="3"] .truot-len, [data-buoc="4"] .truot-len { transform: none; }
+[data-buoc="3"] .tu4.truot-len { transform: translateY(210px); }
+.vuon { transform: scale(.25); transform-origin: 195px 260px; } [data-buoc="4"] .vuon { transform: scale(1.25); }
+.ghe-sat { transform: translateX(180px); } [data-buoc="4"] .ghe-sat { transform: none; }
+.tho { animation: tho 3s ease-in-out infinite; } @keyframes tho { 50% { transform: translateY(-12px); } }
+.song rect { transform-box: fill-box; transform-origin: center; animation: song-tho 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.09s); }
+@keyframes song-tho { 0%, 100% { transform: scaleY(.12); } 50% { transform: scaleY(1.2); } }
+[data-buoc="2"] .duoi rect, [data-buoc="3"] .duoi rect, [data-buoc="4"] .duoi rect { animation: none; transform: scaleY(.04); }
+[data-buoc="3"] .tren rect, [data-buoc="4"] .tren rect { animation-duration: 1.5s; }
+.tat-dan { opacity: 0; } [data-buoc]:not([data-buoc="0"]) .tat-dan { animation: hien .3s forwards; animation-delay: calc(var(--i) * .34s); } .tat-dan.nhanh { transform-box: fill-box; }
+@keyframes hien { to { opacity: 1; } }
+.lun { transition: transform 1.6s; } [data-buoc="2"] .lun, [data-buoc="3"] .lun { transform: translateY(9px); }
+.truot-len2 { transform: translateY(170px); transition: transform 1.5s .2s; } [data-buoc="3"] .truot-len2, [data-buoc="4"] .truot-len2 { transform: none; }
+.keo { transition: transform 1.1s .3s cubic-bezier(.6, 0, .9, .4); } [data-buoc="4"] .keo { transform: translate(-150px, 90px); }
+.khan-voan { transform-origin: 195px 148px; transition: transform 3s .3s, opacity 2.6s .8s; } [data-buoc="4"] .khan-voan { transform: scaleY(.17) translateY(-70px); opacity: .55; }
+.nang-khan { transform-origin: 195px 400px; transition: transform 3s .3s, opacity .5s; } [data-buoc="4"] .nang-khan.trai { transform: translate(-74px, -214px) rotate(-10deg); } [data-buoc="4"] .nang-khan.phai { transform: translate(74px, -214px) rotate(10deg); }
+.dong-nguoi { transform-origin: 195px 330px; transform: scale(.82); } [data-buoc="4"] .dong-nguoi { transform: scale(1.22); }
+.thi-tham { opacity: 0; } [data-buoc="4"] .tu4 .thi-tham, [data-buoc="3"] .tu3 .thi-tham, [data-buoc="4"] .tu3 .thi-tham { animation: hien .5s forwards; animation-delay: calc(var(--i) * .26s); }
+.sap-chay { transform: translateY(-140px); transition: transform 6.5s linear, opacity .3s; } [data-buoc="1"] .sap-chay { transform: translateY(60px); } [data-buoc="2"] .sap-chay, [data-buoc="3"] .sap-chay { transform: translateY(760px); }
+.dong-ten { opacity: 0; } [data-buoc="3"] .dong-ten, [data-buoc="4"] .dong-ten { animation: hien .2s forwards; animation-delay: calc(var(--i) * .1s); }
+.mat-gan { transform-origin: 195px 346px; transform: scale(.3); } [data-buoc="3"] .mat-gan { transform: scale(1); } [data-buoc="4"] .mat-gan { transform: scale(1.14); }
+.mi-lon { transform: translateY(-330px); transition: transform .16s; } [data-buoc="4"] .mi-lon { animation: chop-lon 3s 1s; } @keyframes chop-lon { 0%, 20%, 34%, 100% { transform: translateY(-330px); } 24%, 29% { transform: translateY(150px); } }
+.hem-dai { transform-origin: 195px 300px; transition: transform 9s linear; } [data-buoc="1"] .hem-dai, [data-buoc="2"] .hem-dai, [data-buoc="3"] .hem-dai { transform: scale(1.5); }
+.bong-do { transform: translateX(-420px); transition: transform 3s, opacity .4s; } [data-buoc="3"] .bong-do { transform: translateX(-120px); } [data-buoc="4"] .bong-do { transform: none; }
+/* "Giảm hù dọa": words first, picture faint, nobody jumps closer. */
+.diu .san-chet { opacity: .28; filter: blur(3px); }
+.diu .tu4:not(.man) { display: none; }
+@media (min-width: 700px) { .san-chet { max-width: none; } .san-chet svg { max-width: 560px; margin: 0 auto; } }

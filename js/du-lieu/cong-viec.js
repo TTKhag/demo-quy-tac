@@ -1,0 +1,13 @@
+import xeBuyt from '../cong-viec/01-xe-buyt/may.js';
+import khachSan from '../cong-viec/02-khach-san/may.js';
+import tongDai from '../cong-viec/03-tong-dai/may.js';
+import nguThu from '../cong-viec/04-ngu-thu/may.js';
+import duTiec from '../cong-viec/05-du-tiec/may.js';
+import thangMay from '../cong-viec/06-thang-may/may.js';
+import baoTang from '../cong-viec/07-bao-tang/may.js';
+import giamThi from '../cong-viec/08-giam-thi/may.js';
+import chupAnh from '../cong-viec/09-chup-anh/may.js';
+import choDem from '../cong-viec/10-cho-dem/may.js';
+import giaoHang from '../cong-viec/11-giao-hang/may.js';
+import phucHoi from '../cong-viec/12-phuc-hoi/may.js';
+export const CONG_VIEC = [xeBuyt, khachSan, tongDai, nguThu, duTiec, thangMay, baoTang, giamThi, chupAnh, choDem, giaoHang, phucHoi];

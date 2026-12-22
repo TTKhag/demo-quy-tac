@@ -1,0 +1,68 @@
+// Job 10: texts.
+export default {
+  id: 'cho-dem', so: 10, ten: 'Bán hàng chợ 3 giờ', la: 'khách chợ dưới', kieu: 'Đếm hàng, giữ sạp cho chẵn', mau: '#e07a5f',
+  tin: 'Trông giúp một sạp hàng ở chợ khuya. Có bốn món: đèn, nến, gương, lược. Chợ họp một lần mỗi đêm.',
+  viec: 'Mỗi khách: bán hay không, nhận tiền hay nhận đồ, rồi sửa lại sạp trước khi khách quay đi.',
+  ghiChu: [
+    'Khách mua thì phải đưa đủ những thứ họ xin. Muốn tặng thêm thì tặng một món.',
+    'Với mỗi khách, bạn được sửa sạp một lần: bày thêm một hoặc hai món cùng loại lấy từ thúng, hoặc cất bớt một món vào thúng.',
+    'Hàng trong thúng và trong hộp không nằm trên sạp.',
+    'Đồ khách đổi mà bày lên sạp thì cũng là một món trên sạp.',
+    'Mọi điều xét lúc khách quay đi.',
+  ],
+  luat: [
+    { so: 1, tu: 1, chu: 'Lúc khách quay đi, số món trên sạp phải là số chẵn.' },
+    { so: 2, tu: 1, chu: 'Ai đi trên nền ướt mà không để lại dấu chân là khách chợ dưới.' },
+    { so: 3, tu: 5, chu: 'Ai trả giá trước khi hỏi giá là khách chợ dưới.' },
+    { so: 4, tu: 1, chu: 'Không đưa cho một người quá ba món, tính cả món tặng.' },
+    { so: 5, tu: 6, chu: 'Ngọn đèn đang cháy thì không tính là một món. Trên sạp chỉ được có một ngọn cháy.' },
+    { so: 6, tu: 1, chu: 'Đừng nhận tiền của khách chợ dưới. Chỉ nhận đồ vật của họ.' },
+    { so: 7, tu: 3, chu: 'Món cuối cùng của một loại trên sạp thì không bán, không tặng.' },
+    { so: 8, tu: 8, chu: 'Gà gáy rồi thì chẵn thành lẻ.' },
+    { so: 9, tu: 1, chu: 'Còn bán được thì không được từ chối.' },
+    { so: 10, tu: 2, chu: 'Khách chợ dưới mua gì cũng phải tặng thêm một món khác loại.' },
+    { so: 11, tu: 9, chu: 'Tờ tiền gấp làm tư là tiền chợ dưới. Ai chìa nó ra cũng là khách chợ dưới.' },
+    { so: 12, tu: 4, chu: 'Đồ người thật đổi thì bày lên sạp. Đồ khách chợ dưới đổi thì cất vào hộp.' },
+    { so: 13, tu: 7, chu: 'Đừng đưa gương cho khách chợ dưới, bán hay tặng cũng không.' },
+    { so: 14, tu: 10, chu: 'Ai mua nến để thắp cho người trùng tên với bạn thì đừng bán.' },
+  ],
+  cauHoi: [
+    { id: 'lam', chu: 'Mua về làm gì?' },
+    { id: 'dau', chu: 'Ở đâu tới vậy?' },
+    { id: 'khuya', chu: 'Sao đi chợ giờ này?' },
+  ],
+  soi: [{ id: 'nen', chu: 'Nhìn nền chợ sau lưng khách' }, { id: 'tien', chu: 'Nhìn thứ khách cầm trên tay' }],
+  mon: { den: 'đèn', nen: 'nến', guong: 'gương', luoc: 'lược' },
+  donVi: { den: 'cây đèn', nen: 'cây nến', guong: 'cái gương', luoc: 'cái lược' },
+  // Asks the price first (or just names what they want): normal.
+  moThuong: ['Bán cho {x} {mua}.', '{Mua} bao nhiêu {g}?', 'Bao nhiêu vậy? {Mua}. Bớt chút đi {g}.', '{G} tính giùm, {mua}. Hết bao nhiêu? Mắc quá.', '{X} lấy {mua}.', 'Có bán lẻ không? {X} cần {mua}. Giá sao {g}?', '{Mua}. Nhiêu {g}? Thôi bớt hai ngàn nghe.'],
+  // Bargains before asking the price.
+  moTraGia: ['Bớt năm ngàn đi {g}. {Mua}. Ủa, mà bao nhiêu vậy?', 'Mắc quá. Rẻ hơn chút thì {x} lấy {mua}. Giá bao nhiêu?', '{Mua}, tám ngàn thôi nghe. Mà {g} bán bao nhiêu?', 'Giảm nửa giá đi. {Mua}. Rồi giá nó là bao nhiêu {g}?'],
+  lam: {
+    den: ['Nhà {x} cúp điện từ tháng trước.', 'Để soi dưới gầm giường.', 'Treo ngoài cổng cho người ta biết đường về.', 'Đốt cho ấm. Nhà không có ai.'],
+    guong: ['Soi. Để làm gì nữa.', 'Treo đối diện cửa.', 'Cái ở nhà soi không ra {x}.', 'Tặng người không dám soi gương.'],
+    luoc: ['Chải tóc cho mẹ {x}. Mẹ nằm yên lắm.', 'Tóc {x} dài ra ban đêm.', 'Để dưới gối.', 'Cái cũ gãy răng rồi.'],
+    nen: ['Thắp cho {ai}.', 'Đêm nay giỗ {ai}. Thắp cho người ta.', 'Thắp cho {ai}, người đó nằm ngoài kia.'],
+  },
+  ai: ['ông Sáu', 'cô Lành', 'bé Út', 'anh Mạnh', 'bà Tám', 'chị Thơm', 'thằng Tèo', 'chú Lực', 'người không tên', 'Hảo', 'Quyền', 'Dung'],
+  dau: ['Bên kia sông.', 'Cuối chợ.', 'Chỗ hết đèn đường đó.', 'Dưới dốc.', 'Nhà {x} sau lưng chợ.', 'Xa lắm. Đi từ chiều.', 'Mới lên tới.', 'Xóm lò gạch. Lò tắt lâu rồi.', 'Từ trong hẻm ra.', 'Gần đây thôi. {G} không thấy hả?'],
+  khuya: ['Giờ này mới có người bán.', 'Ban ngày {x} ngủ.', 'Đông vậy mà {g} nói khuya?', 'Hàng ban đêm bền hơn.', 'Người ta dặn phải mua trước khi gà gáy.', 'Ban ngày chợ này đâu có.', '{X} đi theo người đằng trước. Giờ không thấy ai.', 'Không ngủ được thì đi chợ.', 'Sáng ra là hết đường về.'],
+  nen: {
+    uotCo: ['Nền ướt. Dấu chân in rõ từ đầu chợ tới đây.', 'Nền ướt, có dấu chân trần. Khách thì mang giày.', 'Nền ướt. Dấu chân chỉ có một bên, bên trái.', 'Nền ướt. Dấu chân nhỏ hơn bàn chân khách nhiều.', 'Nền ướt. Dấu chân đi giật lùi tới sạp.'],
+    uotKhong: ['Nền ướt, phẳng lặng. Không có dấu chân nào tới sạp.', 'Nền ướt sũng. Khách đứng đó, sau lưng không có một dấu chân.'],
+    kho: ['Nền khô. Không có dấu chân nào.', 'Chỗ này có mái che, nền khô ráo. Không thấy dấu chân.'],
+  },
+  tien: {
+    phang: ['Mấy tờ tiền phẳng phiu.', 'Một nắm tiền lẻ, vo tròn.', 'Tiền gấp đôi, ẩm ướt.', 'Tờ tiền gấp làm ba, mép đã sờn.', 'Tiền cuộn tròn, buộc dây thun.', 'Tiền còn dính bùn.'],
+    tu: ['Tờ tiền gấp làm tư, nếp gấp sắc như dao.', 'Một tờ tiền gấp làm tư, vuông vức.'],
+    khong: 'Không cầm tiền.',
+  },
+  do: ['chiếc nhẫn cưới', 'cái răng vàng', 'cái đồng hồ chết', 'chùm chìa khóa gỉ', 'lọn tóc buộc chỉ đỏ', 'chiếc giày trẻ con', 'tấm ảnh thẻ cũ', 'cái lục lạc', 'con dao gãy', 'cái bát mẻ', 'con búp bê vải', 'cuốn sổ nợ', 'vỏ ốc biển', 'cái kính vỡ một mắt', 'sợi dây chuyền đứt'],
+  nhin: ['Tay áo ướt tới khuỷu.', 'Đứng xa sạp, với tay thật dài.', 'Đội nón lá sụp tới mũi.', 'Nói chuyện mà nhìn xuống gầm sạp.', 'Ngửi từng cây nến.', 'Đi một mình mà cứ nhường lối.', 'Mặt trắng bệch dưới ánh đèn.', 'Cầm hàng lên bằng hai ngón tay.', 'Lưng áo dính lá khô.', 'Cười, hàm răng đen bóng.', 'Đếm lại số món trên sạp giùm bạn.', 'Kéo theo một sợi dây, đầu dây không có gì.'],
+  tieng: ['Có tiếng gà vỗ cánh đâu đó.', 'Tiếng gà mái cục tác trong lồng.', 'Đèn cuối chợ tắt bớt một ngọn.', 'Ai đó rao hàng, không nghe rõ bán gì.', 'Mùi khói nhang tạt ngang.', 'Sạp bên cạnh đã dọn từ lúc nào.'],
+  chet: {
+    loi: ['Đèn trong chợ tắt dần, từ cuối chợ tắt tới.', 'Người khách vẫn đứng đó. “Tôi lấy món cuối cùng.”', 'Bạn nhìn xuống sạp. Sạp trống trơn, chỉ còn hai bàn tay bạn đặt trên đó.', 'Từ gầm sạp, những bàn tay khác thò ra. Rất nhiều. Chúng trả giá.'],
+    canh: 'cho',
+  },
+  dauVet: 'Trong túi áo có một tờ tiền gấp làm tư. Bạn không nhớ đã nhận của ai.',
+};
