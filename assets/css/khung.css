@@ -191,7 +191,7 @@ body[data-viec] { overflow: hidden; }
 .nut-lui .bieu-tuong { width: 20px; height: 20px; }
 .nut-nghi { min-height: 38px; padding: 3px 13px; border-radius: 19px; border: 1px dashed color-mix(in oklab, var(--chu) 55%, transparent); background: rgba(8, 6, 10, .74); font-size: 14px; }
 .nut-nghi.nghi-la { background: #8c2a2e; border: 1px solid #8c2a2e; color: #fff; } .nut-nghi.nghi-that { background: #2e5a45; border: 1px solid #2e5a45; color: #fff; }
-.loi-ta { position: relative; padding: 7px 14px 8px; background: color-mix(in oklab, var(--nen) 90%, transparent); font-size: 14.5px; line-height: 1.38; }
+.loi-ta { position: relative; padding: 7px 14px 8px; background: var(--nen); font-size: 14.5px; line-height: 1.38; }
 .loi-ta h2 { font-size: 18px; font-weight: 600; line-height: 1.25; }
 .loi-ta small { margin-left: 9px; font-size: 13px; font-weight: 400; color: var(--mo); }
 
