@@ -52,8 +52,8 @@ const may = {
   ...T, COT, soLa,
   batDau(d) {
     d.ca = 0; d.tongCa = SO_CA[d.dem - 1]; d.phong = null; d.xin = 0; d.dung = [];
-    // Night 6 on: midnight falls somewhere between the sessions.
-    d.moc = d.dem >= 6 ? d.rng.chon([[23 * 60 + 5, NUA_DEM - 15, NUA_DEM + 35], [23 * 60 + 25, NUA_DEM + 5, NUA_DEM + 55]]) : [21 * 60 + 30, 22 * 60 + 20, 23 * 60 + 10];
+    // Night 6 on: midnight falls between two sessions, never inside one (a session lasts about 40 minutes).
+    d.moc = d.dem >= 6 ? d.rng.chon([[22 * 60 + 15, 23 * 60 + 5, NUA_DEM + 5], [23 * 60 + 10, NUA_DEM + 5, NUA_DEM + 55]]) : [21 * 60 + 30, 22 * 60 + 20, 23 * 60 + 10];
     d.gio = d.moc[0];
   },
   hetCa: (d) => d.ca >= d.tongCa,

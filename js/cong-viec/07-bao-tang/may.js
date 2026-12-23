@@ -1,6 +1,5 @@
 import T from './luat.js';
 import { gioChu, NUA_DEM } from '../../loi/thoi-gian.js';
-import { chonCau } from '../../loi/cau-noi.js';
 
 export const PHONG = ['A', 'B', 'C'];
 const SO_VONG = [3, 3, 4, 4, 4, 4, 5, 5, 5, 5];

@@ -2,8 +2,8 @@
 
 // Printed at the foot of every rule sheet.
 export const DIEU_CHUNG = [
-  'Điều nào trong tờ giấy này cũng thật. Không điều nào được bỏ.',
-  'Thấy hai điều chỏi nhau là bạn chưa tìm ra cách thứ ba.',
+  'Điều nào cũng thật, và ngang nhau. Số thứ tự chỉ để gọi tên, không điều nào mạnh hơn điều nào.',
+  'Thấy hai điều chỏi nhau là vẫn còn một cách thứ ba, không phạm điều nào.',
   'Chỉ cần dính một dấu hiệu là đủ, dù phần còn lại giống người tới đâu.',
   'Kỳ quặc mà không có trong tờ giấy này thì vẫn là người.',
 ];

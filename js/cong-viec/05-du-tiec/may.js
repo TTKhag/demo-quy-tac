@@ -24,6 +24,8 @@ function dauLa(p, R, goi = false) {
 const laDen = (p, R) => R.has(14) && p.den;
 const laNguoiNha = (p, R) => p.mau === 'trang' && !laDen(p, R) && !dauLa(p, R).length;
 const laThue = (p, R) => p.mau === 'do' && !laDen(p, R) && !dauLa(p, R).length;
+/** What everyone at the table can see on this guest. Rewrite it whenever the flower changes. */
+const taHoa = (p) => `Cài hoa ${p.mau === 'trang' ? 'trắng' : 'đỏ'} bên ngực ${p.ben === 'phai' ? 'phải' : 'trái'}${p.den ? ', mặc đồ đen' : ''}.`;
 /** Two benches facing each other: seats 0..a-1 on one side, a..n-1 on the other. */
 const nuaBan = (n) => Math.ceil(n / 2);
 function satBen(ban, p) {
@@ -52,8 +54,10 @@ const may = {
     d.ban = [];
     const n = d.dem < 4 ? 4 : d.dem < 8 ? 5 : 6;
     for (let i = 0; i < n; i++) d.ban.push(may.taoNguoi(d, i));
-    if (!d.ban.some((p) => p.mau === 'trang' && p.ben === 'trai' && !p.den)) Object.assign(d.ban[0], { mau: 'trang', ben: 'trai', den: false });
-    if (!d.ban.some((p) => p.mau === 'do' && p.ben === 'trai' && !p.den)) Object.assign(d.ban[1], { mau: 'do', ben: 'trai', den: false });
+    // The table always opens with at least one plain white and one plain red flower.
+    const ep = (p, mau) => { Object.assign(p, { mau, ben: 'trai', den: false }); p.nhin[0] = taHoa(p); };
+    if (!d.ban.some((p) => p.mau === 'trang' && p.ben === 'trai' && !p.den)) ep(d.ban[0], 'trang');
+    if (!d.ban.some((p) => p.mau === 'do' && p.ben === 'trai' && !p.den)) ep(d.ban.find((p, i) => i && !(p.mau === 'trang' && p.ben === 'trai' && !p.den && d.ban.filter((q) => q.mau === 'trang' && q.ben === 'trai' && !q.den).length === 1)), 'do');
   },
   taoNguoi(d, i) {
     const { rng, luat } = d;
@@ -66,7 +70,7 @@ const may = {
       const v = rng.chon(T.chuDe[k].tl.filter((x) => !da.includes(x)));
       p.khoe[k] = v;
     }
-    p.nhin = [`Cài hoa ${p.mau === 'trang' ? 'trắng' : 'đỏ'} bên ngực ${p.ben === 'phai' ? 'phải' : 'trái'}${p.den ? ', mặc đồ đen' : ''}.`, rng.chon(rng.co(0.5) ? p.net.filter((x) => !/đen/.test(x)) : T.nhin)];
+    p.nhin = [taHoa(p), rng.chon(rng.co(0.5) ? p.net.filter((x) => !/đen/.test(x)) : T.nhin)];
     p.mo = '';
     const kh = Object.entries(p.khoe)[0];
     p.chuyen = kh ? `“${T.khoe[kh[0]].replace('{v}', kh[1])}”` : rng.chon(['Người này chỉ cười, không kể gì.', '“Đồ ăn lên chậm quá.”', '“Bàn này đủ người chưa nhỉ?”']);

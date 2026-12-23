@@ -1,6 +1,7 @@
 // Quick checks on the texts, meant to be run after editing any luat.js:
 //   - a helper in may.js must not hide a text of the same name
 //   - rule numbers run 1..n, unlock nights are 1..10, night 1 has at least five rules
+//   - every rule explains its own words (ro), every question has a short label (ngan) that fits a phone button
 //   - no {placeholder} may reach the player
 import { readdirSync } from 'node:fs';
 import { CONG_VIEC } from '../js/du-lieu/cong-viec.js';
@@ -15,6 +16,8 @@ for (const t of readdirSync(goc, { withFileTypes: true }).filter((x) => x.isDire
   if (!cv) { sai(t.name, 'chưa có trong js/du-lieu/cong-viec.js'); continue; }
   for (const k of Object.keys(T)) if (cv[k] !== T[k]) sai(T.id, `mục “${k}” trong luat.js bị may.js ghi đè`);
   T.luat.forEach((x, i) => { if (x.so !== i + 1) sai(T.id, `điều thứ ${i + 1} đánh số ${x.so}`); if (!(x.tu >= 1 && x.tu <= 10)) sai(T.id, `điều ${x.so} mở ở đêm ${x.tu}`); });
+  for (const x of T.luat) { if (!x.ro) sai(T.id, `điều ${x.so} thiếu phần nói rõ (ro)`); else if (x.ro.length > 230) sai(T.id, `phần nói rõ của điều ${x.so} dài ${x.ro.length} chữ, quá 230 thì tràn miếng giấy`); }
+  for (const q of [...T.cauHoi, ...T.soi]) if (!q.ngan || q.ngan.length > 16) sai(T.id, `câu “${q.chu}” cần nhãn ngắn (ngan) tối đa 16 chữ`);
   if (T.luat.filter((x) => x.tu === 1).length < 5) sai(T.id, 'đêm 1 có ít hơn năm điều');
   for (const dem of [1, 5, 10]) {
     for (let k = 0; k < 6; k++) {

@@ -84,7 +84,8 @@ const may = {
     const sau = d.tuyen.map((t, i) => [t, i]).filter(([t, i]) => t && i > d.luot);
     if (!sau.length || d.rng.co(0.22)) return 'Cuối tuyến';
     const tai = (t) => trongXe(d).filter(({ p }) => p.ve.tram === t).length + hen.filter((x) => x === t).length;
-    const con = sau.filter(([t]) => tai(t) < 3).sort((a, b) => tai(a[0]) - tai(b[0]) || d.rng() - 0.5).slice(0, 4);
+    // Shuffle first, then a stable sort: a random comparator would deal a different night in another browser.
+    const con = d.rng.xao(sau.filter(([t]) => tai(t) < 3)).sort((a, b) => tai(a[0]) - tai(b[0])).slice(0, 4);
     return con.length ? d.rng.chon(con)[0] : 'Cuối tuyến';
   },
 
@@ -102,11 +103,13 @@ const may = {
     const tre = laTre(p);
     p.bong = !((d.luat.has(11) && tre) || (d.luat.has(9) && o.mua));
     p.ve = { tram: may.chonTram(d, o.hen), gio: o.gio - rng.nguyen(4, 75) };
-    const kho = T.cau.map((_, i) => i).filter((i) => !d.dungCau.has(i) && !(o.tranhCau || []).includes(i));
-    p.iCau = rng.chon(kho.length ? kho : T.cau.map((_, i) => i));
-    p.cau = T.cau[p.iCau][0];
+    // Each line is used once a night: an accidental repeat would look like rule 13. Out of lines: a nod.
+    const kho = o.san ? [] : T.cau.map((_, i) => i).filter((i) => !d.dungCau.has(i) && !(o.tranhCau || []).includes(i));
+    p.san = !!o.san;
+    p.iCau = kho.length ? rng.chon(kho) : -1;
+    p.cau = kho.length ? T.cau[p.iCau][0] : '';
     // Near twin of something already said: suspicious, but not word for word.
-    if (!o.la && d.luat.has(13) && rng.co(0.3)) {
+    if (!o.la && !o.san && d.luat.has(13) && rng.co(0.3)) {
       const g = d.noi.filter((x) => x.i < 10 && T.cau[x.i][1] && !d.noi.some((y) => y.cau === T.cau[x.i][1]));
       if (g.length) { const x = rng.chon(g); p.iCau = x.i; p.cau = T.cau[x.i][1]; }
     }
@@ -125,7 +128,7 @@ const may = {
     p.hanhLy = !!o.hanhLy;
     const t = T.traLoi;
     const tramNoi = p.ve.tram;
-    p.mo = p.cau;
+    p.mo = p.cau || (o.san ? '' : T.gat);
     p.nhin = [chonCau(d, p.hanhLy ? t.lon : t.nho), rng.co(0.5) ? chonCau(d, p.net) : chonCau(d, T.nhin)];
     p.hoi = {
       di: rng.co(0.12) ? 'Tới đâu hay tới đó.' : noi(chonCau(d, tramNoi === 'Cuối tuyến' ? t.cuoi : t.di).replace(/\{tram\}/g, tramNoi), p),
@@ -171,7 +174,7 @@ const may = {
         hanhLy: d.luat.has(6) && rng.co(0.24), gio, mua: troi === 'mưa', tranh, tranhCau, hen,
       });
       if (!p) return null;
-      if (l.nguoi.some((q) => q.cau === p.cau)) { if (!p.trung) return null; }
+      if (p.cau && l.nguoi.some((q) => q.cau === p.cau)) { if (!p.trung) return null; }
       p.id = `${p.nv}-${d.luot}-${i}`;
       tranh.push(p.nv); tranhCau.push(p.iCau); hen.push(p.ve.tram);
       l.nguoi.push(p);
@@ -313,9 +316,9 @@ const may = {
     const len = [], tuChoi = [];
     l.nguoi.forEach((p, i) => {
       d.dung.add(p.nv);
-      if (!d.noi.some((x) => x.cau === p.cau)) { d.noi.push({ cau: p.cau, i: p.iCau, ten: p.ten }); }
+      if (p.cau && !d.noi.some((x) => x.cau === p.cau)) { d.noi.push({ cau: p.cau, i: p.iCau, ten: p.ten }); }
       d.dungCau.add(p.iCau);
-      d.so.push(`${p.ten}: “${p.cau}”`);
+      if (p.cau) d.so.push(`${p.ten}: “${p.cau}”`);
       const g = hd.xep[i];
       if (!g) { tuChoi.push(p.ten); return; }
       len.push(p.ten);

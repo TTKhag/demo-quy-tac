@@ -19,7 +19,7 @@ export function manMoDau(goc, { di }) {
     h('h1', null, 'Quy tắc làm việc đêm'),
     h('ol', { class: 'cac-dieu' }, [
       'Đọc hết tờ giấy trước khi vào ca.',
-      'Điều nào trong đó cũng thật.',
+      'Điều nào cũng thật, không điều nào mạnh hơn điều nào.',
       'Phạm một điều là chết. Chết đêm nào thì làm lại đêm đó.',
       'Không ai hối bạn. Cứ hỏi, cứ nhìn cho kỹ rồi hãy quyết.',
     ].map((x, i) => h('li', { class: 'dieu' }, h('span', { class: 'so' }, i + 1), h('span', { class: 'chu' }, x)))),

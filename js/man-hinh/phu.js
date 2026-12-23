@@ -6,7 +6,7 @@ import { CONG_VIEC } from '../du-lieu/cong-viec.js';
 import { NHAN_VAT } from '../du-lieu/nhan-vat.js';
 import { PHU_KIEN } from '../du-lieu/loi-chung.js';
 import { chanDung } from '../ve/chan-dung.js';
-import { toGiay } from './giay.js';
+import { toTinh } from './giay.js';
 
 const khung = (goc, di, ten, ...than) => { document.body.style.setProperty('--sang', '#9db4d8'); thay(goc, h('main', { class: 'trang-phu' }, h('header', null, h('button', { type: 'button', class: 'nut-chu', onclick: () => di('#/') }, 'Về nhà'), h('h1', null, ten)), than)); scrollTo(0, 0); };
 
@@ -50,7 +50,7 @@ export function manLuat(goc, { di, id }) {
       h('label', null, 'Đêm', h('input', { type: 'number', min: 1, max: 10, value: 1, oninput: (e) => { o.dem = Math.min(10, Math.max(1, +e.target.value || 1)); } })),
       h('label', null, 'Mã đêm, bỏ trống thì ngẫu nhiên', h('input', { type: 'text', inputmode: 'numeric', oninput: (e) => { o.ma = e.target.value.trim(); } })),
       h('button', { type: 'submit', class: 'chot san' }, 'Vào thẳng đêm này')),
-    toGiay(cv, 10, { tatCa: true, tinh: true }),
+    toTinh(cv, { tatCa: true, ro: true }),
     h('section', { class: 'ghi-chu-viec' }, h('h2', null, `Gọi kẻ lạ là “${cv.la}”`), h('p', null, cv.viec), h('ul', null, cv.ghiChu.map((x) => h('li', null, x))),
       cv.cauHoi.length > 0 && [h('h2', null, 'Câu hỏi và cách kiểm tra'), h('ul', null, [...cv.cauHoi, ...cv.soi].map((x) => h('li', null, x.chu)))]));
 }

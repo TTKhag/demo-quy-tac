@@ -56,6 +56,7 @@ const TIENG = {
   bam: () => xi({ dai: 0.03, to: 0.12, loc: 2600, q: 3 }),
   giay: () => { xi({ dai: 0.16, to: 0.1, loc: 3400, q: 0.7 }); xi({ dai: 0.12, to: 0.07, loc: 2200, q: 0.7, tre: 0.09 }); },
   noi: () => tieng({ tu: 190, den: 150, dai: 0.07, to: 0.045, kieu: 'triangle' }),
+  quay: () => { xi({ dai: 0.22, to: 0.07, loc: 420, q: 0.6 }); xi({ dai: 0.16, to: 0.03, loc: 1500, q: 0.8, tre: 0.05 }); },
   chot: () => { tieng({ tu: 92, den: 46, dai: 0.32, to: 0.32 }); xi({ dai: 0.1, to: 0.12, loc: 500 }); },
   tin: () => { tieng({ tu: 660, dai: 0.12, to: 0.06 }); tieng({ tu: 880, dai: 0.2, to: 0.05, tre: 0.13 }); },
   chuong: () => { for (const [i, f] of [196, 392.5, 590, 787].entries()) tieng({ tu: f, dai: 2.6 - i * 0.4, to: 0.12 / (i + 1) }); },
