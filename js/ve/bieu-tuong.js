@@ -20,5 +20,20 @@ const HINH = {
   toi: '<path d="M9.5,5L16,12L9.5,19"/>',
   kinh: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15,15L20.5,20.5"/>',
   thu: '<path d="M9.5,3H14.5M10.5,3V9L5,19Q4.5,21 6.5,21H17.5Q19.5,21 19,19L13.5,9V3"/><path d="M7.5,15H16.5"/>',
+  // the twelve jobs on the phone at home
+  'xe-buyt': '<path d="M4,17V6.5Q4,4 6.5,4H17.5Q20,4 20,6.5V17Z"/><path d="M4,11.5H20M12,4V11.5M6.8,14.3H8.2M15.8,14.3H17.2M6.5,17V19.5M17.5,17V19.5"/>',
+  'chia-khoa': '<circle cx="8" cy="8" r="4.2"/><path d="M11,11L20,20M15.6,15.6L18.2,13M18.2,18.2L20.4,16"/>',
+  'tai-nghe': '<path d="M4,14V12A8,8 0 0 1 20,12V14"/><path d="M4,13H7.3V19H6Q4,19 4,17ZM20,13H16.7V19H18Q20,19 20,17Z"/><path d="M18.5,19Q17.5,21.5 13,21.5"/>',
+  giuong: '<path d="M3,19.5V6M3,15.5H21V19.5M21,15.5V13Q21,10 18,10H10.5V15.5"/><circle cx="6.8" cy="12" r="1.9"/>',
+  hoa: '<circle cx="12" cy="9.6" r="1.7"/><circle cx="12.0" cy="5.3" r="2.4"/><circle cx="16.1" cy="8.3" r="2.4"/><circle cx="14.5" cy="13.1" r="2.4"/><circle cx="9.5" cy="13.1" r="2.4"/><circle cx="7.9" cy="8.3" r="2.4"/><path d="M12,16.4V21.5M12,20Q8.8,20.3 7.6,17.8"/>',
+  thang: '<path d="M4,3H20V21H4Z"/><path d="M12,3V21M6.4,13L8,15.2L9.6,13M8,15V9M14.4,11L16,8.8L17.6,11M16,9V15"/>',
+  'bai-thi': '<path d="M4,3H14.5V21H4Z"/><path d="M7,7.5H11.5M7,11H11.5M7,14.5H9.5"/><path d="M17.3,7.5H20.7V17L19,20.5L17.3,17ZM17.3,10H20.7"/>',
+  'may-anh': '<path d="M3,8H7.4L9,5.3H15L16.6,8H21V19H3Z"/><circle cx="12" cy="13.2" r="3.7"/>',
+  nen: '<path d="M9,20.5V12.5H15V20.5M6,20.5H18"/><path d="M12,12.5V10.4M12,2.8Q15.2,6.4 12,9.2Q8.8,6.4 12,2.8Z"/>',
+  lua: '<path d="M12.4,2.8Q18,8.4 18,14A6,6.4 0 0 1 6,14Q6,10.6 8.8,8Q9,11 11,11.8Q10.2,7 12.4,2.8Z"/>',
+  khoa: '<path d="M6,11H18V20H6Z"/><path d="M8.5,11V8A3.5,3.5 0 0 1 15.5,8V11"/>',
+  'cua-hang': '<path d="M5,8H19L20,21H4Z"/><path d="M8.5,11V7A3.5,3.5 0 0 1 15.5,7V11"/>',
+  chinh: '<path d="M4,7H13M17,7H20M4,12H7M11,12H20M4,17H14M18,17H20"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17" r="2"/>',
+  ke: '<path d="M3,12.5H21M3,20.5H21M5,12.5V20.5M19,12.5V20.5"/><path d="M7,12.5V8H10.5V12.5M14,12.5L15.6,6.5L17.2,12.5M9.5,20.5V17H13.5V20.5"/>',
 };
 export const bieuTuong = (k) => `<svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HINH[k]}</svg>`;

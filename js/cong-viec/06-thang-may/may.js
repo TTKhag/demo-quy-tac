@@ -36,7 +36,9 @@ const may = {
     const nv = rng.chon(ds);
     const p = { ...nv, nv: nv.id, id: `${nv.id}-${d.luot}-${i}`, dem: 0, can: true, laoCong: false };
     p.ao = rng.can({ den: 28, trang: 28, xam: 12, xanh: 12, nau: 10, do: 10 });
-    const tang = [1, 2, 3, 4, 5, 6, 8, 9].filter((t) => t !== d.tang);
+    // A child bound for floor 4 could never get out: rule 14 wants a grown-up aboard, rule 5 forbids stopping there with two guests.
+    const khong4 = laTre(p) && luat.has(5) && luat.has(14);
+    const tang = [1, 2, 3, 4, 5, 6, 8, 9].filter((t) => t !== d.tang && !(khong4 && t === 4));
     p.toi = rng.chon(tang);
     if (luat.has(11) && !laTre(p) && d.tang !== 7 && rng.co(0.1)) { p.toi = 7; p.laoCong = true; p.ao = 'xanh'; } else if (!laTre(p) && rng.co(0.05)) { p.laoCong = true; p.ao = 'xanh'; }
     if (luat.has(3) && !p.laoCong && rng.co(0.24 + d.dem * 0.012)) {

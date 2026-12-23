@@ -3,7 +3,8 @@
 // or does not react, and when anything on the phone screen needs scrolling.
 //
 // Needs Playwright (npm i playwright) and a running copy of the site (python3 -m http.server 8000).
-//   node cong-cu/choi-thu.mjs [job|"job job"|all] ["1 5 10"|all] [390x664] [ky] [dong] [phukien]
+//   node cong-cu/choi-thu.mjs [job|"job job"|nha|all] ["1 5 10"|all] [390x664] [ky] [dong] [phukien]
+//     nha      only home, its windows, shop, settings and cast; "all" looks at them first
 //     ky       also opens every window and asks every question on every turn, and opens the slip of every rule once
 //     dong     with the animations on (off by default, to go faster)
 //     phukien  as a player who owns the pens and the magnifier
@@ -29,7 +30,7 @@ const p = await (await b.newContext({ viewport: { width: W, height: H }, reduced
 const loiTrang = [];
 p.on('pageerror', (e) => loiTrang.push(String(e.stack || e).slice(0, 300)));
 await p.goto(GOC);
-await p.evaluate(([k, s]) => localStorage.setItem(k, s), [KHOA, JSON.stringify({ ten: 'Khang', do: phuKien, caiDat: { thu: true, giu: false, am: false, giamSo: true } })]);
+const datLuu = (them) => p.evaluate(([k, s]) => localStorage.setItem(k, s), [KHOA, JSON.stringify({ ten: 'Khang', do: phuKien, caiDat: { thu: true, giu: false, am: false, giamSo: true }, ...them })]);
 
 // ---------- hands ----------
 const $ = (s) => p.locator(s).first();
@@ -151,13 +152,13 @@ async function nhin(noi) {
     const kq = [];
     const D = document.scrollingElement;
     if (D.scrollHeight > innerHeight + 1 || D.scrollWidth > innerWidth + 1) kq.push(`cả trang phải lướt ${D.scrollWidth - innerWidth}x${D.scrollHeight - innerHeight}`);
-    for (const s of ['.tam-canh.toan', '.ban-noi', '.cua-than', '.giay-hop', '.mieng-giay', '.viec-hop', '.chan-ca']) for (const e of document.querySelectorAll(s)) {
+    for (const s of ['.tam-canh.toan', '.ban-noi', '.cua-than', '.giay-hop', '.mieng-giay', '.viec-hop', '.chan-ca', '.trang-than', '.dien-thoai-nha', '.menu-dt > *']) for (const e of document.querySelectorAll(s)) {
       if (e.scrollHeight - e.clientHeight > 1) kq.push(`${s} dài quá ${e.scrollHeight - e.clientHeight}`);
       if (e.scrollWidth - e.clientWidth > 1) kq.push(`${s} rộng quá ${e.scrollWidth - e.clientWidth}`);
     }
     if (!dangDong || !document.querySelector('.bong-canh, .chuyen-canh')) {
       const cua = document.querySelector('.lop-cua');
-      for (const e of (cua || document).querySelectorAll(cua ? 'button' : '.ban-noi button, .chan-ca button, .goc-tren button')) {
+      for (const e of (cua || document).querySelectorAll(cua ? 'button' : '.ban-noi button, .chan-ca button, .goc-tren button, .dien-thoai-nha button, .menu-dt a, .trang-phu.tinh button')) {
         const r = e.getBoundingClientRect(); const y = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
         if (r.width && r.y >= 0 && r.bottom <= innerHeight && !(y && (e.contains(y) || y.contains(e) && y.tagName === 'BUTTON')) && !(cua && !cua.classList.contains('hien'))) { kq.push(`bấm không ăn: ${e.textContent.trim().slice(0, 24)}`); break; }
       }
@@ -177,9 +178,29 @@ async function moTungDieu(id) {
   }
 }
 
+/** Home and everything reached from it, for a player who has just signed and for one who has finished all jobs. */
+async function thuNha() {
+  const het = { xu: 9999, qua: Object.fromEntries(CONG_VIEC.map((x) => [x.id, Array(10).fill(2)])), vet: CONG_VIEC.map((x) => x.id), do: { but: 1, bua: 3 } };
+  for (const [ai, them] of [['mới chơi', { caiDat: { am: false, giamSo: true } }], ['xong hết', het]]) {
+    await datLuu(them);
+    const vao = async (r, cho) => { await p.goto(`${GOC}?t=${Math.random()}#/${r}`); await p.waitForSelector(cho, K); await p.waitForTimeout(120); await nhin(`${r || 'nhà'}, ${ai}`); };
+    const mo = async (nutMo, ten) => { await nutMo.click(K); await p.waitForTimeout(dong ? 260 : 60); await nhin(`${ten}, ${ai}`); await $('.cua-x').click(K); await kin(); };
+    await vao('', '.nha');
+    for (const id of await p.locator('[data-viec]').evaluateAll((m) => m.map((e) => e.dataset.viec))) await mo($(`[data-viec="${id}"]`), `việc ${id}`);
+    if (await $('.menu-dt button').count()) await mo($('.menu-dt button'), 'trong phòng');
+    await vao('cua-hang', '.trang-phu');
+    await vao('cai-dat', '.trang-phu');
+    await vao('nguoi', '.trang-phu');
+    for (let i = 0; i < 30; i += 7) await mo(p.locator('.luoi-nguoi button').nth(i), `người thứ ${i + 1}`);
+  }
+  await datLuu({});
+}
+
 let luot = 0; let loi = 0; let xong = 0;
 const luuTrang = () => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), KHOA);
-for (const id of viec === 'all' ? CONG_VIEC.map((x) => x.id) : viec.split(' ')) for (const dem of (dems === 'all' ? '1 2 3 4 5 6 7 8 9 10' : dems).split(' ').map(Number)) {
+if (viec === 'all' || viec === 'nha') await thuNha();
+await datLuu({});
+for (const id of viec === 'all' ? CONG_VIEC.map((x) => x.id) : viec === 'nha' ? [] : viec.split(' ')) for (const dem of (dems === 'all' ? '1 2 3 4 5 6 7 8 9 10' : dems).split(' ').map(Number)) {
   const cv = CONG_VIEC.find((x) => x.id === id);
   const hat = HAT + dem * 7 + CONG_VIEC.indexOf(cv) * 101;
   const d = batDauCa(cv, dem, hat, 'Khang');

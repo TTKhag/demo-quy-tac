@@ -7,6 +7,7 @@ import { taiGiaoDien } from './cong-viec/giao-dien.js';
 import { manMoDau } from './man-hinh/mo-dau.js';
 import { manNha } from './man-hinh/nha.js';
 import { manCa } from './man-hinh/ca.js';
+import { dongNgay } from './man-hinh/cua-so.js';
 import { manCuaHang, manCaiDat, manNguoi, manLuat } from './man-hinh/phu.js';
 
 const goc = document.getElementById('app');
@@ -22,6 +23,7 @@ export function di(hash, epLai) {
 async function dieuHuong() {
   const nay = ++luot;
   if (thao) { thao(); thao = null; }
+  dongNgay();         // no window outlives its screen
   const [man, a, b, m] = location.hash.replace(/^#\/?/, '').split('/');
   const c = { di };
   if (man === 'thu') { luu.caiDat.thu = true; ghi(); }

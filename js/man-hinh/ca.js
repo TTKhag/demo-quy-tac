@@ -79,11 +79,14 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     const veMat = () => {
       thay(chon, [['viec', 'Cách làm việc'], ['luat', 'Tờ quy tắc']].map(([k, chu]) => h('button', { type: 'button', class: mat2 === k ? 'chon' : '', 'aria-pressed': mat2 === k ? 'true' : 'false', onclick: () => { mat2 = k; phat('giay'); veMat(); } }, chu)));
       thay(than, mat2 === 'viec' ? viec : to);
-      if (mat2 === 'viec') coGian(viec, ['16px', '15px', '14.5px', '14px', '13.5px', '13px']);
       thay(chan, mat2 === 'viec' && lanDau && !P.daDoc
         ? h('button', { class: 'chot san', type: 'button', onclick: () => { P.daDoc = true; mat2 = 'luat'; phat('giay'); veMat(); } }, 'Đọc tờ quy tắc')
         : h('button', { class: 'chot san', type: 'button', onclick: vaoCa }, 'Vào ca'));
+      vua();
     };
+    // Measured last, once everything around the box has its place, and again when the web font arrives.
+    const vua = () => { if (mat2 === 'viec' && viec.isConnected) coGian(viec, ['16px', '15px', '14.5px', '14px', '13.5px', '13px', '12.5px', '12px']); };
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(vua);
     const tin = chet ? (chet === 1 ? 'Bạn đã chết ở đêm này một lần.' : `Bạn đã chết ở đêm này ${chet} lần.`) : dem > 1 && !moi.length ? 'Đêm nay không thêm điều nào. Những người tới thì khác.' : '';
     thay(goc, h('main', { class: 'truoc-ca' },
       h('header', { class: 'truoc-dau' }, h('button', { class: 'nut-tron', type: 'button', 'aria-label': 'Về nhà', onclick: () => di('#/') }, hinh('lui')), h('h1', null, `Đêm ${dem}`), h('p', null, cv.ten)),
@@ -109,7 +112,7 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     try {
       P.hat = s.hat;
       P.d = batDauCa(cv, dem, s.hat, s.ten);
-      for (const x of s.hds) { const l = sinhLuot(cv, P.d); cv.apDung(P.d, l, x); }
+      for (const x of s.hds) { const l = sinhLuot(cv, P.d); xemDuong(P.d, l, x); cv.apDung(P.d, l, x); }
       Object.assign(P, { hds: s.hds, hoi: s.hoi || {}, dau: s.dau || {}, hoiSinh: s.hoiSinh || 0, phuKien: s.phuKien, kinh: s.kinh });
       luotMoi();
     } catch { luu.dangDo = null; ghi(); truocCa(); }
@@ -122,7 +125,9 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
   // ---------- turns ----------
   function luotMoi() {
     P.l = sinhLuot(cv, P.d);
-    if (!P.l || (P.l.ket && !P.l.loai)) { quaDem(); return; }
+    // A turn without any way out kills only a player who closed the ways himself. Should the dealing ever
+    // run into one on its own, nobody dies for it: the night simply ends early.
+    if (!P.l || (P.l.ket && !(P.l.loai && P.d.matDuong))) { quaDem(); return; }
     P.hd = (gd.moiChon || cv.moiChon || (() => null))(P.d, P.l);
     P.ui = {};
     P.khoanh = null;
@@ -136,6 +141,13 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     scrollTo(0, 0);
   }
 
+  /** Remembers the first move that broke no rule but closed every way out, for the death screen. */
+  function xemDuong(d, l, hd) {
+    if (!cv.tot || d.matDuong || l.ket || cv.tot(d, l, hd)) return;
+    const g = giai(cv, d, l);
+    d.matDuong = { lam: cv.moTa(d, l, hd), nen: g && cv.moTa(d, l, g), so: d.luot + 1 };
+  }
+
   async function chot() {
     if (P.ban) return;
     const n = gd.nut(c);
@@ -146,10 +158,7 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     const { hd } = P;
     const v = cv.xet(d, l, hd, d.luat);
     if (v.length) { phamLuat(v); return; }
-    if (cv.tot && !d.matDuong && !l.ket && !cv.tot(d, l, hd)) {
-      const g = giai(cv, d, l);
-      d.matDuong = { lam: cv.moTa(d, l, hd), nen: g && cv.moTa(d, l, g), so: d.luot + 1 };
-    }
+    xemDuong(d, l, hd);
     const coLa = l.nguoi && cv.xetNguoi && l.nguoi.some((p) => cv.xetNguoi(d, l, p).length);
     const suyt = (coLa || l.dinh.length >= 5) && Math.random() < 0.42;
     P.hds.push(chep(hd));
@@ -327,7 +336,7 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
         !P.hoiSinh && !l.ket && h('button', { class: 'nut-phu', type: 'button', onclick: hoiSinh }, 'Xem quảng cáo, quay lại lượt vừa rồi'),
         h('button', { class: 'nut-chu', type: 'button', onclick: () => { luu.dangDo = null; ghi(); di('#/'); } }, 'Về nhà'))));
     // Short screens: smaller text first, then without the explanations (they are also in the sheet).
-    if (!coGian(than, ['16px', '15px', '14px', '13.5px'])) { veThan(false); coGian(than, ['16px', '15px', '14px', '13.5px']); }
+    if (!coGian(than, ['16px', '15px', '14px', '13.5px'])) { veThan(false); coGian(than, ['16px', '15px', '14px', '13.5px', '13px', '12.5px']); }
     scrollTo(0, 0);
   }
   /** Why each choice lives or dies: only for turns with a short list of choices. */

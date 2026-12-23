@@ -4,7 +4,7 @@ Game suy luận kinh dị chạy trên trình duyệt. Người chơi là một 
 
 - 12 công việc, 120 đêm, khách và tình huống sinh ngẫu nhiên nên chơi lại không trùng.
 - Mỗi lượt đều được máy giải trước khi đưa ra, luôn có ít nhất một cách đúng.
-- Trong ca, mọi thứ nằm gọn trên một màn hình điện thoại, không phải lướt. Thứ cần tra thì bấm nút mở cửa sổ.
+- Màn hình nào cũng nằm gọn trong một màn điện thoại, không phải lướt. Thứ cần tra thì bấm nút mở cửa sổ. Riêng trang **Xem hết luật** của chế độ thử là trang dài để đọc.
 - Viết bằng HTML, CSS, JavaScript thuần. Không cần build, đẩy lên là chạy.
 
 Địa chỉ: https://ttkhag.github.io/demo-quy-tac/
@@ -18,6 +18,10 @@ Mở `https://ttkhag.github.io/demo-quy-tac/#/thu`, hoặc vào **Cài đặt** 
 - Trang chủ có thêm mục **Xem hết luật**: đọc trọn tờ quy tắc của từng việc kèm phần nói rõ, danh sách câu hỏi, và vào thẳng một đêm theo **mã đêm**.
 
 Gặp lượt nào thấy sai hoặc vô lý, bấm **Chép mã để báo lỗi** trong cửa sổ đó. Đoạn mã chép ra đủ để dựng lại đúng lượt ấy.
+
+## Trang chủ
+
+Trang chủ là một chiếc điện thoại: trên cùng là tin nhắn của việc đang làm kèm nút vào đêm kế tiếp, giữa là mười hai việc, dưới là cửa hàng, người đi đêm và cài đặt. Bấm vào biểu tượng một việc để chọn đêm hoặc làm lại đêm cũ. Vạch nhỏ dưới biểu tượng là số đêm đã qua.
 
 ## Màn hình trong ca
 
@@ -56,6 +60,7 @@ Mở file ngay trên GitHub, bấm biểu tượng cây bút, sửa, rồi **Com
 | Chữ trong tờ quy tắc, lời thoại, câu hỏi, cách làm việc, cảnh chết của một việc | `js/cong-viec/<số>-<tên>/luat.js` |
 | Phần nói rõ của một điều | chữ sau `ro:` của điều đó trong `luat.js`, tối đa 230 chữ cái |
 | Nhãn ngắn trên nút hỏi | chữ sau `ngan:` của câu hỏi đó trong `luat.js`, tối đa 16 chữ cái |
+| Biểu tượng và tên ngắn của từng việc ở trang chủ | bảng `O_VIEC` trong `js/man-hinh/nha.js` |
 | Đêm mà một điều bắt đầu có hiệu lực | số `tu` của điều đó trong `luat.js` |
 | Nhân vật: tên, tuổi, tiểu sử, nét riêng, mặt mũi | `js/du-lieu/nhan-vat.js` |
 | Điều chung cuối tờ giấy, câu chuyển lượt, phụ kiện và giá | `js/du-lieu/loi-chung.js` |
@@ -75,7 +80,7 @@ Sửa xong nên chạy các lệnh kiểm tra (cần Node 18 trở lên):
 node cong-cu/kiem-chu.mjs            # chữ thiếu, số điều sai thứ tự, chỗ trống chưa điền
 node cong-cu/doi-chieu.mjs all 20    # chỉ đọc chữ trên màn hình rồi tự xét ai là kẻ lạ, so với phần chấm
 node cong-cu/mo-phong.mjs all 20     # máy tự chơi 20 lần mỗi đêm, báo nếu có đêm bị kẹt
-node cong-cu/mo-phong.mjs bao-tang 50 7   # chỉ một việc, một đêm
+node cong-cu/mo-phong.mjs thang-may 500 9  # chỉ một việc, một đêm; chạy nhiều lần thì bắt được cả lỗi hiếm
 ```
 
 Muốn thử cả giao diện thì cài Playwright (`npm i playwright`), chạy trang ở máy như phần dưới, rồi:
@@ -84,7 +89,7 @@ Muốn thử cả giao diện thì cài Playwright (`npm i playwright`), chạy 
 node cong-cu/choi-thu.mjs all "1 5 10" 390x664 ky dong phukien
 ```
 
-Lệnh này mở trình duyệt thật, bấm từng nút để chơi hết đêm, và báo nếu có nút bấm không ăn, có chỗ phải lướt, hay chọn đúng mà vẫn chết. `ky` là mở thêm mọi cửa sổ và mọi phần nói rõ, `dong` là bật chuyển động, `phukien` là thử với người đã mua phụ kiện.
+Lệnh này mở trình duyệt thật, bấm từng nút để chơi hết đêm, và báo nếu có nút bấm không ăn, có chỗ phải lướt, hay chọn đúng mà vẫn chết. `ky` là mở thêm mọi cửa sổ và mọi phần nói rõ, `dong` là bật chuyển động, `phukien` là thử với người đã mua phụ kiện. Thay `all` bằng `nha` thì chỉ kiểm tra trang chủ và các trang phụ.
 
 ## Cấu trúc thư mục
 

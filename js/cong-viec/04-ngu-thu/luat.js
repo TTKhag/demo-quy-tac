@@ -5,7 +5,7 @@ export default {
   viec: 'Ở lại trong nhà tới 6 giờ sáng. Mỗi giờ có một hồi chuông, trước hồi chuông phải lo xong đèn và chỗ đứng.',
   ghiChu: [
     'Nhà có sáu phòng, xếp hai dãy. Dãy trên: Khách, Bếp, Tắm. Dãy dưới: Ngủ, Trẻ con, Kho. Phòng sát vách là phòng nằm ngay cạnh hoặc ngay trên, dưới.',
-    'Mỗi giờ bạn có 7 bước. Sang phòng sát vách tốn một bước. Bật hoặc tắt đèn phòng đang đứng tốn một bước.',
+    'Mỗi giờ bạn có 8 bước. Sang phòng sát vách tốn một bước. Bật hoặc tắt đèn phòng đang đứng tốn một bước.',
     'Cửa phòng trẻ con đóng mở được khi đứng trong đó hoặc đứng ở phòng sát vách, tốn một bước.',
     'Đứng ở đâu cũng nhìn và nghe được cả sáu phòng, không tốn bước.',
     'Đèn và chỗ đứng chỉ xét lúc chuông điểm. Riêng phòng cấm bước vào thì xét cả đường đi.',

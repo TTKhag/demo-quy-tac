@@ -7,7 +7,8 @@ export const DS = ['khach', 'bep', 'tam', 'ngu', 'tre', 'kho'];
 export const KE = { khach: ['bep', 'ngu'], bep: ['khach', 'tam', 'tre'], tam: ['bep', 'kho'], ngu: ['khach', 'tre'], tre: ['ngu', 'bep', 'kho'], kho: ['tre', 'tam'] };
 const TEN = (r) => T.phong[r].ten;
 const thuong = (r) => TEN(r).toLowerCase();
-export const SO_BUOC = 7;
+// Eight, not seven: with seven there was one lawful way to stand at the 5 o'clock chime that no last hour could mend.
+export const SO_BUOC = 8;
 const GIO_DAU = [2, 2, 1, 1, 24, 24, 23, 23, 23, 22]; // hour of the first chime (24 = midnight)
 const gioTen = (h) => `${h % 24} giờ`;
 
@@ -46,7 +47,8 @@ const may = {
   mucSau: (n) => [[2, 4], [3, 5], [4, 7], [4, 8], [5, 9], [5, 10], [6, 11], [6, 11], [6, 12], [7, 12]][n - 1],
   soThu: 40,
 
-  deXuat(d) {
+  // i = how many proposals have failed already. After a hundred the hour comes without its extra troubles.
+  deXuat(d, i = 0) {
     const { rng, luat } = d;
     const l = { loai: 'gio', chuong: d.gioChuong[d.luot], cuoi: d.luot === d.gioChuong.length - 1, nguoi: [], tieng: [], khoc: false, ghe: null, chan: null, matMoi: null, sam: false, go: 0 };
     const soTieng = +rng.can({ 0: 25, 1: 50, 2: 25 });
@@ -57,6 +59,7 @@ const may = {
     if (luat.has(8) && rng.co(0.3)) l.sam = true;
     if (luat.has(11) && rng.co(0.45)) l.go = rng.chon([2, 3]);
     if (luat.has(13) && Object.keys(d.mat).length < 2 && rng.co(0.4)) l.matMoi = rng.chon(DS.filter((r) => !d.mat[r]));
+    if (i >= 100) Object.assign(l, { tieng: [], ghe: null, chan: null, go: 0, matMoi: null });
     l.mat = { ...d.mat };
     if (l.matMoi) l.mat[l.matMoi] = rng.chon(T.phong[l.matMoi].do);
     // What each room looks and sounds like. Odd details that no rule mentions are noise.

@@ -53,7 +53,9 @@ export function veCua() {
 export function dongCua() {
   if (!mo) return;
   if (!mo.coLich) { go(); return; }
+  if (mo.dangLui) return;              // a quick second tap must not go back twice and leave the shift
   const cu = mo;
+  cu.dangLui = true;
   history.back();
   setTimeout(() => { if (mo === cu) go(); }, 300);     // Back did nothing: close anyway
 }

@@ -1,6 +1,6 @@
 // Everything the game remembers, in this browser only.
 const KHOA = 'quy-tac-lam-viec-dem';
-const PHIEN_BAN = 3;              // raise when the way a night is dealt changes (may.js, ca-dem.js)
+const PHIEN_BAN = 4;              // raise when the way a night is dealt changes (may.js, ca-dem.js)
 const MAC_DINH = () => ({
   ten: '', xu: 0, qua: {}, chet: {}, vet: [], do: {}, xemChet: [], dangDo: null, soTay: {},
   caiDat: { am: true, giamSo: false, giu: true, thu: false },

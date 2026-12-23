@@ -149,9 +149,10 @@ const may = {
     const tren = trongXe(d);
     const l = { loai: 'tram', tram, troi, gio, xin: [], ngu: [], nguoi: [] };
     if (tram === null) {
+      // Nobody boards here, so a stranger with big luggage stays aboard: with him goes the seat it fills.
       for (const { p } of tren) {
-        if (la(p, d.luat) && rng.co(0.85)) l.xin.push(p.id);
-        else if (!la(p, d.luat) && l.xin.length < 3 && rng.co(0.12)) l.xin.push(p.id);
+        if (la(p, d.luat)) { if (!(p.hanhLy && d.luat.has(6)) && rng.co(0.85)) l.xin.push(p.id); }
+        else if (l.xin.length < 3 && rng.co(0.12)) l.xin.push(p.id);
       }
     } else {
       for (const { p } of tren) if (p.ve.tram === tram) (d.dem >= 4 && rng.co(0.25) ? l.ngu : l.xin).push(p.id);
