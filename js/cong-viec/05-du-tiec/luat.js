@@ -14,7 +14,7 @@ export default {
   ],
   luat: [
     { so: 1, tu: 1, chu: 'Hoa trắng là người nhà. Muốn đáp họ thì phải nói đúng như trong thiệp.',
-      ro: 'Không muốn nói thật thì chỉ còn cách không đáp: hỏi ngược lại, hoặc im nếu có điều bảo im.' },
+      ro: 'Chỉ xét lúc bạn đáp họ. Họ ngồi bên nghe bạn nói khác với hoa đỏ thì không sao. Không muốn nói thật thì chỉ còn cách không đáp: hỏi ngược lại, hoặc im nếu có điều bảo im.' },
     { so: 2, tu: 1, chu: 'Câu nào đã đáp rồi thì cả đêm phải đáp y như vậy, với bất kỳ ai.',
       ro: '“Câu” là một chuyện trong thiệp: quen cô dâu ở đâu, nghề, quê, đi với ai, mừng món gì. Hỏi bằng lời khác vẫn là cùng một câu. Hỏi ngược lại và im lặng thì không phải là đáp.' },
     { so: 3, tu: 3, chu: 'Hoa cài bên ngực phải là hoa của khách không mời, màu gì cũng vậy.',

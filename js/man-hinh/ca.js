@@ -272,7 +272,7 @@ export function manCa(goc, { cv, dem, hat, gd, lamTiep, di }) {
     if (P.tabSo === 'so') than = P.d.so.length ? h('ol', { class: 'nhat-ky' }, P.d.so.map((x) => { const i = x.indexOf(' · '); return h('li', null, i > 0 ? [h('b', null, x.slice(0, i)), ' ', x.slice(i + 3)] : x); }).reverse()) : h('p', null, 'Chưa có gì để ghi.');
     return [h('div', { class: 'chon-mat', role: 'group' }, tab.map(([k, chu]) => h('button', { type: 'button', class: P.tabSo === k ? 'chon' : '', 'aria-pressed': P.tabSo === k ? 'true' : 'false', onclick: () => { P.tabSo = k; phat('giay'); veCua(); } }, chu))), than];
   }
-  const nutKinh = () => luu.do.kinh && h('button', { type: 'button', class: 'but but-kinh', disabled: P.kinh, onclick: soiKinh }, P.kinh ? 'Kính lúp đã dùng' : 'Soi kính lúp');
+  const nutKinh = () => luu.do.kinh && h('button', { type: 'button', class: 'but but-kinh', disabled: P.kinh, onclick: soiKinh }, P.kinh ? 'Đã dùng kính' : 'Soi kính lúp');
   function soiKinh() {
     const ds = (P.l.dinh || []).filter((x) => cv.luat.find((y) => y.so === x).tu <= dem);
     if (!ds.length) { bao('Kính lúp mờ đi. Lượt này nó không thấy gì.'); return; }

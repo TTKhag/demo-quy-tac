@@ -81,10 +81,10 @@ node cong-cu/mo-phong.mjs bao-tang 50 7   # chỉ một việc, một đêm
 Muốn thử cả giao diện thì cài Playwright (`npm i playwright`), chạy trang ở máy như phần dưới, rồi:
 
 ```
-node cong-cu/choi-thu.mjs all "1 5 10" 390x664 ky dong
+node cong-cu/choi-thu.mjs all "1 5 10" 390x664 ky dong phukien
 ```
 
-Lệnh này mở trình duyệt thật, bấm từng nút để chơi hết đêm, và báo nếu có nút bấm không ăn, có chỗ phải lướt, hay chọn đúng mà vẫn chết.
+Lệnh này mở trình duyệt thật, bấm từng nút để chơi hết đêm, và báo nếu có nút bấm không ăn, có chỗ phải lướt, hay chọn đúng mà vẫn chết. `ky` là mở thêm mọi cửa sổ và mọi phần nói rõ, `dong` là bật chuyển động, `phukien` là thử với người đã mua phụ kiện.
 
 ## Cấu trúc thư mục
 

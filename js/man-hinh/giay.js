@@ -3,6 +3,7 @@ import { h, thay } from '../loi/dom.js';
 import { luu, ghi } from '../loi/luu.js';
 import { phat } from '../loi/am-thanh.js';
 import { DIEU_CHUNG } from '../du-lieu/loi-chung.js';
+import { hinh } from './bo-phan.js';
 
 export const soTay = (id) => luu.soTay[id] || (luu.soTay[id] = { dau: {}, chu: '' });
 
@@ -46,10 +47,10 @@ export function toLuat(cv, dem, o = {}) {
     for (const n of [2, 3, 4, 5]) {
       if (n > ds.length) break;
       for (const k of n === 2 ? kq.slice(0, 4) : kq) {
-        // Balanced cut: the tallest page as short as possible.
+        // Balanced cut: the tallest page as short as possible, then all pages as even as possible.
         let tot = null;
         const thu = (tu, con, cat) => {
-          if (con === 1) { const c = [...cat, ds.length]; const cc = c.map((x, i) => tong(k.li.slice(i ? c[i - 1] : 0, x))); const m = Math.max(...cc); if (!tot || m < tot.m) tot = { m, c }; return; }
+          if (con === 1) { const c = [...cat, ds.length]; const cc = c.map((x, i) => tong(k.li.slice(i ? c[i - 1] : 0, x))); const m = Math.max(...cc); const lech = cc.reduce((z, x) => z + x * x, 0); if (!tot || m < tot.m || (m === tot.m && lech < tot.lech)) tot = { m, lech, c }; return; }
           for (let i = tu + 1; i <= ds.length - con + 1; i++) thu(i, con - 1, [...cat, i]);
         };
         thu(0, n, []);
@@ -75,9 +76,11 @@ export function toLuat(cv, dem, o = {}) {
     }));
     thay(ol, laChung ? h('li', null, chung()) : trang[st.trang].map(dong), !laChung && coChung && st.trang === trang.length - 1 && h('li', null, chung()));
     const x = ds.find((y) => y.so === st.chon);
-    const to = (i, chu) => h('button', { type: 'button', class: `but but-${i}${(so.dau[x.so] || 0) === i ? ' chon' : ''}`, 'aria-pressed': (so.dau[x.so] || 0) === i ? 'true' : 'false', onclick: () => { so.dau[x.so] = so.dau[x.so] === i ? 0 : i; ghi(); phat('bam'); ve(); } }, chu);
+    // With all three colours at hand the pens are plain swatches, so the row still fits a narrow phone.
+    const o3 = luu.do.but;
+    const to = (i, chu) => h('button', { type: 'button', class: `but but-${i}${o3 && i !== 2 ? ' but-o' : ''}${(so.dau[x.so] || 0) === i ? ' chon' : ''}`, title: chu, 'aria-label': chu, 'aria-pressed': (so.dau[x.so] || 0) === i ? 'true' : 'false', onclick: () => { so.dau[x.so] = so.dau[x.so] === i ? 0 : i; ghi(); phat('bam'); ve(); } }, o3 && i !== 2 ? hinh('but') : chu);
     thay(mieng, x
-      ? [h('p', null, h('b', null, `Điều ${x.so}. `), x.ro), h('div', { class: 'cac-but' }, to(1, 'Tô vàng'), luu.do.but && to(3, 'Tô xanh'), luu.do.but && to(4, 'Tô hồng'), to(2, 'Làm mờ'), o.nutThem)]
+      ? [h('p', null, h('b', null, `Điều ${x.so}. `), x.ro), h('div', { class: 'cac-but' }, to(1, 'Tô vàng'), o3 && to(3, 'Tô xanh'), o3 && to(4, 'Tô hồng'), to(2, 'Làm mờ'), o.nutThem)]
       : [h('p', { class: 'mo' }, 'Bấm vào một điều để đọc phần nói rõ và đánh dấu.'), o.nutThem && h('div', { class: 'cac-but' }, o.nutThem)]);
   }
   const toiDieu = (sd) => { const i = trang.findIndex((t) => t.some((x) => x.so === sd)); if (i >= 0) st.trang = i; };

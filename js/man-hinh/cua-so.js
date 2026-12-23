@@ -72,7 +72,7 @@ function go() {
 }
 
 /** Shrinks the text of a window step by step until everything fits without scrolling. */
-export function coGian(hop, co = ['', '15px', '14px', '13.5px', '13px']) {
+export function coGian(hop, co = ['', '15px', '14px', '13.5px', '13px', '12.5px', '12px']) {
   for (const c of co) { hop.style.fontSize = c; if (hop.scrollHeight <= hop.clientHeight + 1) return true; }
   return false;
 }

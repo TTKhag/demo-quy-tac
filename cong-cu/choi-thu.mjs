@@ -3,9 +3,10 @@
 // or does not react, and when anything on the phone screen needs scrolling.
 //
 // Needs Playwright (npm i playwright) and a running copy of the site (python3 -m http.server 8000).
-//   node cong-cu/choi-thu.mjs [job|"job job"|all] ["1 5 10"|all] [390x664] [ky] [dong]
-//     ky    also opens every window and asks every question on every turn
-//     dong  with the animations on (off by default, to go faster)
+//   node cong-cu/choi-thu.mjs [job|"job job"|all] ["1 5 10"|all] [390x664] [ky] [dong] [phukien]
+//     ky       also opens every window and asks every question on every turn, and opens the slip of every rule once
+//     dong     with the animations on (off by default, to go faster)
+//     phukien  as a player who owns the pens and the magnifier
 //   DIA_CHI   address of the site, default http://localhost:8000/
 //   HAT       first night code, default 9000
 //   PLAYWRIGHT, TRINH_DUYET   where to find the library and the browser, when they are not in the usual place
@@ -17,6 +18,7 @@ const [, , viec = 'all', dems = '1 5 10', co = '390x664', ...them] = process.arg
 const [W, H] = co.split('x').map(Number);
 const ky = them.includes('ky');
 const dong = them.includes('dong');
+const phuKien = them.includes('phukien') ? { but: 1, xu: 1, kinh: 1 } : {};
 const GOC = process.env.DIA_CHI || 'http://localhost:8000/';
 const HAT = +(process.env.HAT || 9000);
 const KHOA = 'quy-tac-lam-viec-dem';
@@ -27,7 +29,7 @@ const p = await (await b.newContext({ viewport: { width: W, height: H }, reduced
 const loiTrang = [];
 p.on('pageerror', (e) => loiTrang.push(String(e.stack || e).slice(0, 300)));
 await p.goto(GOC);
-await p.evaluate(([k, s]) => localStorage.setItem(k, s), [KHOA, JSON.stringify({ ten: 'Khang', caiDat: { thu: true, giu: false, am: false, giamSo: true } })]);
+await p.evaluate(([k, s]) => localStorage.setItem(k, s), [KHOA, JSON.stringify({ ten: 'Khang', do: phuKien, caiDat: { thu: true, giu: false, am: false, giamSo: true } })]);
 
 // ---------- hands ----------
 const $ = (s) => p.locator(s).first();
@@ -149,7 +151,7 @@ async function nhin(noi) {
     const kq = [];
     const D = document.scrollingElement;
     if (D.scrollHeight > innerHeight + 1 || D.scrollWidth > innerWidth + 1) kq.push(`cả trang phải lướt ${D.scrollWidth - innerWidth}x${D.scrollHeight - innerHeight}`);
-    for (const s of ['.tam-canh.toan', '.ban-noi', '.cua-than', '.giay-hop', '.viec-hop', '.chan-ca']) for (const e of document.querySelectorAll(s)) {
+    for (const s of ['.tam-canh.toan', '.ban-noi', '.cua-than', '.giay-hop', '.mieng-giay', '.viec-hop', '.chan-ca']) for (const e of document.querySelectorAll(s)) {
       if (e.scrollHeight - e.clientHeight > 1) kq.push(`${s} dài quá ${e.scrollHeight - e.clientHeight}`);
       if (e.scrollWidth - e.clientWidth > 1) kq.push(`${s} rộng quá ${e.scrollWidth - e.clientWidth}`);
     }
@@ -163,6 +165,16 @@ async function nhin(noi) {
     return kq;
   }, dong);
   for (const x of q) { const k = `${noi}: ${x}`; tran[k] = (tran[k] || 0) + 1; }
+}
+
+/** Page by page, taps every rule and looks at the slip that explains it. */
+async function moTungDieu(id) {
+  const tab = p.locator('.lop-cua .giay-tab button');
+  const dieu = p.locator('.lop-cua .cac-dieu > li[data-so] button');
+  for (let t = 0, n = Math.max(1, await tab.count()); t < n; t++) {
+    if (await tab.count()) await tab.nth(t).click(K);
+    for (let i = 0, m = await dieu.count(); i < m; i++) { await dieu.nth(i).click(K); await nhin(`${id} điều ${await p.locator('.lop-cua .cac-dieu > li.dang').getAttribute('data-so')}`); }
+  }
 }
 
 let luot = 0; let loi = 0; let xong = 0;
@@ -186,7 +198,7 @@ for (const id of viec === 'all' ? CONG_VIEC.map((x) => x.id) : viec.split(' ')) 
       luot++;
       await nhin(`${id} đầu lượt`);
       if (ky) {
-        for (const k of await p.locator('.nut-dock:visible').evaluateAll((m) => m.map((e) => e.dataset.cua))) { await $(`[data-cua="${k}"]`).click(K); await p.waitForTimeout(dong ? 240 : 40); if (k !== 'so') await nhin(`${id} cửa sổ ${k}`); await $('.cua-x').click(K); await kin(); }
+        for (const k of await p.locator('.nut-dock:visible').evaluateAll((m) => m.map((e) => e.dataset.cua))) { await $(`[data-cua="${k}"]`).click(K); await p.waitForTimeout(dong ? 240 : 40); if (k !== 'so') await nhin(`${id} cửa sổ ${k}`); if (k === 'luat' && !d.luot) await moTungDieu(id); await $('.cua-x').click(K); await kin(); }
         for (const k of await p.locator('.cau').evaluateAll((m) => m.map((e) => e.dataset.hoi))) { if (id === 'tong-dai' && (k !== 'dia' || l.nguoi[0].duongDay === 9)) continue; await $(`.cau[data-hoi="${k}"]`).click(K); await nhin(`${id} hỏi ${k}`); }
       }
       const g = giai(cv, d, l);
