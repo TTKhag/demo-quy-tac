@@ -1,0 +1,37 @@
+# Publishes the repository as it stands (no build step) to GitHub Pages.
+# Settings > Pages > Source must be "GitHub Actions".
+name: Đưa game lên GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cut off one that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v7
+      - name: Chuẩn bị Pages
+        uses: actions/configure-pages@v6
+      - name: Đóng gói trang
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - name: Đưa lên
+        id: deployment
+        uses: actions/deploy-pages@v5

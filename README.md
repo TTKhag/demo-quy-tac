@@ -6,7 +6,7 @@ Game suy luận kinh dị chạy trên trình duyệt. Người chơi là một 
 - Mỗi lượt đều được máy giải trước khi đưa ra, luôn có ít nhất một cách đúng.
 - Viết bằng HTML, CSS, JavaScript thuần. Không cần build, đẩy lên là chạy.
 
-Địa chỉ sau khi bật GitHub Pages: https://ttkhag.github.io/demo-quy-tac/
+Địa chỉ: https://ttkhag.github.io/demo-quy-tac/
 
 ## Chơi thử cho nhanh
 
@@ -80,6 +80,7 @@ js/cong-viec/01-xe-buyt/   mỗi việc một thư mục
 js/man-hinh/               trang chủ, ca làm, tờ quy tắc, cửa hàng, cài đặt
 js/ve/                     mặt nhân vật, tượng, 12 cảnh chết (vẽ bằng SVG, không dùng ảnh)
 cong-cu/                   hai lệnh kiểm tra ở trên
+.github/workflows/pages.yml   tự đưa bản mới lên GitHub Pages
 ```
 
 ## Chạy trên máy
@@ -92,12 +93,12 @@ python3 -m http.server 8000
 
 rồi mở http://localhost:8000.
 
-## Bật GitHub Pages
+## Đưa lên GitHub Pages
 
-1. Vào **Settings** của kho mã, chọn **Pages**.
-2. Mục **Source** chọn **Deploy from a branch**.
-3. Nhánh **main**, thư mục **/ (root)**, bấm **Save**.
-4. Đợi khoảng một phút rồi mở địa chỉ ở trên.
+Kho có sẵn tệp `.github/workflows/pages.yml`. Mỗi lần nhánh **main** có thay đổi, kể cả sửa thẳng một tệp trên GitHub, bản mới tự được đưa lên.
+
+- **Settings → Pages → Source** phải để là **GitHub Actions**.
+- Xem đang chạy tới đâu, hoặc bấm chạy lại bằng tay, ở tab **Actions** của kho.
 
 ## Dữ liệu người chơi
 
