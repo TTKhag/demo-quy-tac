@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.lan1.outputs.page_url || steps.lan2.outputs.page_url }}
     steps:
       - name: Lấy mã nguồn
         uses: actions/checkout@v7
@@ -36,6 +36,16 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: .
+      # Right after the upload GitHub now and then answers "0 artifacts found" and the deployment fails
+      # for no fault of the code, so a failed first try is followed by a short wait and a second one.
       - name: Đưa lên
-        id: deployment
+        id: lan1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Lần đầu chưa được, đợi một lát
+        if: steps.lan1.outcome == 'failure'
+        run: sleep 20
+      - name: Đưa lên lần nữa
+        id: lan2
+        if: steps.lan1.outcome == 'failure'
         uses: actions/deploy-pages@v5
